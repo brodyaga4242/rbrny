@@ -916,7 +916,31 @@ a.xl:hover{color:var(--ink)}
 /* паутина на странице героя */
 .cstats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;align-items:center;margin:28px 0 8px;padding:24px 0;border-block:1px solid var(--line)}
 .cstats .radar{padding:10px 18px}
-.cs-list{display:grid;margin:14px 0 0}
+.cstats.cs-text-only{display:block}
+.cstats.cs-text-only .cs-side{max-width:76ch}
+.cs-side{min-width:0}
+.cs-power{margin:0 0 26px}
+.cs-power:last-child{margin:0}
+.cs-description,.cs-note{overflow-wrap:anywhere;white-space:normal;letter-spacing:normal;text-transform:none;color:var(--ink);font:400 16px/1.6 var(--body)}
+.cs-description{margin-top:8px}
+.cs-description[data-ed]{min-height:110px;padding:12px 14px;background:var(--panel)}
+.cs-note-edit{grid-column:1/-1;width:100%;min-width:0;margin:3px 0}
+.cs-note-edit summary{cursor:pointer;color:var(--muted);font:400 13px/1.6 var(--body)}
+.cs-note{margin-top:7px;color:var(--muted);font-size:15px;line-height:1.55}
+.cs-note[data-ed]{min-height:62px;padding:10px;color:var(--ink)}
+.cs-list{display:grid;margin:10px 0 0}
+.cstats .cs-list>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;align-items:center;padding:11px 0}
+.cstats .cs-list dt{grid-area:1/1}
+.cstats .cs-list dd{display:contents}
+.cstats .cs-number{grid-area:1/2;font-variant-numeric:tabular-nums}
+.cstats .cs-list .cs-note,.cstats .cs-list .cs-note-edit{grid-column:1/-1}
+.cstats .cs-list .cs-note-edit{margin-top:8px}
+.cstats .cs-list .cs-note{font:400 15px/1.55 var(--body)}
+.cstats .cs-side .srows{margin-top:12px}
+.cstats:has(.cs-power) .radar,.cstats:has(.cs-note) .radar{align-self:start}
+@media(min-width:821px) and (max-width:1050px){.cstats .srow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.cstats .srow{min-width:0}.cstats .radar{max-width:100%}}
+
 .cs-list>div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line)}
 .cs-list>div:last-child{border-bottom:1px solid var(--line)}
 .cs-list dt{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -1735,7 +1759,7 @@ function normalize(d){
   if (Array.isArray(d.groups)) o.groups = d.groups.filter(g => g && typeof g === "object").map((g, i) => ({id: str(g.id) || ("g" + i + Math.random().toString(36).slice(2, 6)), name: str(g.name), note: str(g.note), color: safeColor(g.color || TEAM_COLORS[i % TEAM_COLORS.length])}));
   if (Array.isArray(d.teams)) o.teams = d.teams.filter(t => t && typeof t === "object").map((t, i) => ({
     id: str(t.id), group: str(t.group), direct: !!t.direct, name: str(t.name), tag: str(t.tag), img: str(t.img), color: safeColor(t.color || TEAM_COLORS[i % TEAM_COLORS.length]), about: str(t.about),
-    chars: Array.isArray(t.chars) ? t.chars.filter(c => c && typeof c === "object").map(c => ({id: str(c.id), name: str(c.name), alias: str(c.alias), age: str(c.age), power: str(c.power), desc: str(c.desc), player: str(c.player), story: str(c.story), story2: str(c.story2), img: str(c.img), img2: str(c.img2), pic1: str(c.pic1), pic2: str(c.pic2), pic3: str(c.pic3), canon: c.canon !== false, kind: c.kind === "human" ? "human" : "", stats: Array.isArray(c.stats) ? c.stats.slice(0, 8).map(v => v | 0) : []})) : []
+    chars: Array.isArray(t.chars) ? t.chars.filter(c => c && typeof c === "object").map(c => ({id: str(c.id), name: str(c.name), alias: str(c.alias), age: str(c.age), power: str(c.power), powerDetails: str(c.powerDetails), statNotes: Array.isArray(c.statNotes) ? c.statNotes.slice(0,8).map(v => str(v)) : [], desc: str(c.desc), player: str(c.player), story: str(c.story), story2: str(c.story2), img: str(c.img), img2: str(c.img2), pic1: str(c.pic1), pic2: str(c.pic2), pic3: str(c.pic3), canon: c.canon !== false, kind: c.kind === "human" ? "human" : "", stats: Array.isArray(c.stats) ? c.stats.slice(0, 8).map(v => v | 0) : []})) : []
   }));
   if (Array.isArray(d.teams)) o.teams.forEach(t => { if (t.group && !o.groups.some(g => g.id === t.group)) t.group = ""; if (t.direct && !t.group) t.direct = false; });
   if (Array.isArray(d.players)) o.players = d.players.filter(Boolean).map(p => ({nick: str(p.nick), chars: str(p.chars), since: str(p.since)}));
@@ -2444,7 +2468,7 @@ function createRosterCharacter(t,gid,direct){
     if(!name.value.trim()){name.setCustomValidity("Укажите имя персонажа");name.reportValidity();return;}
     if(!editing || !kind.value)return;
     const team=t||directTeam(gid,true);
-    const c={id:uid(),canon:kind.value==="canon",name:name.value.trim(),alias:"",age:"",power:"",desc:"",player:"",story:"",story2:"",img:"",img2:"",pic1:"",pic2:"",pic3:"",kind:gid==="civ"?"human":"",stats:[]};
+    const c={id:uid(),canon:kind.value==="canon",name:name.value.trim(),alias:"",age:"",power:"",powerDetails:"",statNotes:[],desc:"",player:"",story:"",story2:"",img:"",img2:"",pic1:"",pic2:"",pic3:"",kind:gid==="civ"?"human":"",stats:[]};
     modal.close();
     change(()=>{
       if(!rosterMatches(c))rosterMode="all";
@@ -2568,13 +2592,42 @@ function kindSwitch(cur, onPick){
   return h("div", {class: "kindsw", role: "group", "aria-label": "Кто это"}, KINDS.map(([k, label]) =>
     h("button", {type: "button", "aria-pressed": String(cur === k), onclick: () => { if (cur !== k) onPick(k); }}, label)));
 }
+/* Подробности в анкете хранятся отдельно от короткой подписи в каталоге. */
+function abilityText(c){
+  if (!editing && !plainOf(c.powerDetails)) return null;
+  const human = c.kind === "human";
+  return h("div", {class:"cs-power"},
+    h("p", {class:"kicker"}, human ? "Навыки" : "Способности"),
+    ed("div", {class:"cs-description"}, () => c.powerDetails, value => c.powerDetails = value,
+      {multi:true, ph:human ? "Опишите навыки и опыт персонажа" : "Опишите, как действует способность, в чём её ограничения и побочные эффекты"}));
+}
+function statNote(c, i, name){
+  const get = () => c.statNotes?.[i] || "";
+  const filled = !!plainOf(get());
+  if (!editing && !filled) return null;
+  const field = ed("div", {class:"cs-note"}, get, value => {
+    if (!c.statNotes) c.statNotes = [];
+    c.statNotes[i] = value;
+  }, {multi:true, ph:"Пояснение к характеристике «" + name + "»"});
+  return editing ? h("details", {class:"cs-note-edit",open:filled},
+    h("summary", {}, "Пояснение к характеристике"),field) : field;
+}
 function charStats(c, t){
   /* особые правила смотрят и на имя, и на прозвище героя */
   const key = [c.name, c.alias].find(n => n && (isBoost(n) || lockedOf(n))) || c.name;
   const S = C.stats, names = S.names, N = names.length, MIN = S.min, MAX = S.max, CAP = capFor(key, c.kind), POINTS = pointsFor(key, c.kind);
   const locked = lockedFor(key, c.kind);
   const has = !!locked || (Array.isArray(c.stats) && c.stats.length === N && c.stats.every(v => v >= MIN && v <= CAP) && c.stats.reduce((a, b) => a + b, 0) <= POINTS);
-  if (!has && !editing) return null;
+  const powerText = abilityText(c);
+  if (!has && !editing){
+    const notes = names.map((name,i) => {
+      const field = statNote(c,i,name);
+      return field ? h("div", {},h("dt",{},name),h("dd",{},field)) : null;
+    }).filter(Boolean);
+    if (!powerText && !notes.length) return null;
+    return h("section", {class:"cstats cs-text-only"},h("div",{class:"cs-side"},powerText,
+      notes.length ? h("dl",{class:"cs-list cs-without-values"},notes) : null));
+  }
   const vals = locked ? locked.slice() : has ? c.stats : names.map(() => MIN);
   const used = vals.reduce((a, b) => a + b, 0), left = POINTS - used;
   const setV = (i, v) => { v = Math.max(MIN, Math.min(CAP, v)); v = Math.min(v, POINTS - (used - vals[i])); if (v < MIN || v === vals[i] && has) return; change(() => { const nv = vals.slice(); nv[i] = v; c.stats = nv; }); };
@@ -2586,11 +2639,19 @@ function charStats(c, t){
           h("div", {class: "pips", style: "--max:" + CAP}, Array.from({length: CAP}, (_, k) => h("button", {class: "pip" + (k < vals[i] ? " on" : ""), type: "button", "aria-label": nm + ": " + (k + 1),
             disabled: (k + 1 < MIN || (k + 1 > vals[i] && k + 1 - vals[i] > left)) ? "" : null, onclick: () => setV(i, vals[i] === k + 1 && k + 1 > MIN ? k : k + 1)}))),
           h("button", {class: "step", type: "button", "aria-label": "Увеличить: " + nm, disabled: (vals[i] >= CAP || left <= 0) ? "" : null, onclick: () => setV(i, vals[i] + 1)}, "+")))))
-    : h("dl", {class: "cs-list"}, names.map((nm, i) => h("div", {}, h("dt", {}, nm), h("dd", {}, String(vals[i])))));
-  return h("section", {class: "cstats", "aria-label": "Способности героя", style: "--rc:" + safeColor(t.color)},
+    : h("dl", {class: "cs-list"}, names.map((nm, i) => h("div", {}, h("dt", {}, nm), h("dd", {}, h("span",{class:"cs-number"},String(vals[i]))))));
+  names.forEach((name, i) => {
+    const note = statNote(c,i,name);
+    if (!note) return;
+    const row = list.children[i];
+    if (list.tagName==="DL") row.querySelector("dd").append(note);
+    else row.append(note);
+  });
+  return h("section", {class: "cstats", "aria-label": "Способности и характеристики", style: "--rc:" + safeColor(t.color)},
     h("div", {class: "radar"}, radarSvg(names, vals, MAX)),
     h("div", {class: "cs-side"},
-      h("p", {class: "kicker"}, "Способности"),
+      powerText,
+      h("p", {class: "kicker"}, "Характеристики"),
       editing ? kindSwitch(c.kind === "human" ? "human" : "super", k => change(() => { c.kind = k === "human" ? "human" : ""; c.stats = []; })) : null,
       (c.kind === "human") ? h("p", {class: "cs-hint"}, "Обычный человек, без суперсил. Очков: " + POINTS + ".") : null,
       list,
@@ -5683,7 +5744,7 @@ function buildIndex(){
   C.plot.forEach(p => out.push({tab: "plot", label: C.pages.nav.title + " · " + C.pages.plot.title, title: p.title || p.kind || "Запись", text: [p.kind, p.text, plain(p.head), plain(p.body), plain(p.long)].join(" "), target: "plot"}));
   C.world.forEach(x => out.push({tab: "world", label: C.pages.nav.title + " · " + C.pages.world.title, title: x.title, text: [x.text, x.body, x.body2].join(" "), target: "world/" + idOf(x)}));
   C.cityMap.districts.concat(C.cityMap.incidents, C.cityMap.marks).forEach(x => out.push({tab: "map", label: C.pages.nav.title + " · " + C.pages.map.title, title: x.n, text: [x.t, x.d].join(" "), target: "map"}));
-  C.teams.forEach(t => { out.push({tab: "characters", label: "Персонажи", title: t.name, text: t.about, target: "team/" + idOf(t)}); t.chars.forEach(c => out.push({tab: "characters", label: "Персонажи · " + t.name, title: c.name + (c.alias ? " · " + c.alias : ""), text: [c.alias, c.age, c.power, c.desc, c.player, c.story, c.story2].join(" "), target: "char/" + idOf(c)})); });
+  C.teams.forEach(t => { out.push({tab: "characters", label: "Персонажи", title: t.name, text: t.about, target: "team/" + idOf(t)}); t.chars.forEach(c => out.push({tab: "characters", label: "Персонажи · " + t.name, title: c.name + (c.alias ? " · " + c.alias : ""), text: [c.alias, c.age, c.power, plain(c.powerDetails || ""), ...(c.statNotes || []).map(v => plain(v)), c.desc, c.player, c.story, c.story2].join(" "), target: "char/" + idOf(c)})); });
   C.rules.forEach(r => add("rules", "Правила", r.title, r.text));
   const SECN = {occ: "Занятые персонажи", ban: "Запрещённые внешности", job: "Биржа труда", act: "Проверка активности"};
   C.busy.tables.forEach(t => out.push({tab: "tech", label: "Радар · " + (SECN[t.sec] || "Таблицы"), title: t.title || "Таблица", text: t.cols.join(" ") + " " + t.rows.map(r => r.join(" ")).join(" "), target: t.sec === "act" ? "tech/activity" : "tech/" + t.sec}));
