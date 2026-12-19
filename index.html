@@ -524,6 +524,8 @@ html{overflow-x:clip}
 .cm-zoom .rul.on{background:var(--red,#e5301f);border-color:var(--red,#e5301f)}
 .cm-stage.rule{cursor:crosshair}
 .cm-rhud{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;max-width:min(92%,760px);padding:10px 14px;background:#0a0a0ae6;border:1px solid var(--red,#e5301f);color:#fff;font:500 12px/1.3 var(--mono)}
+.cm-modes{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}
+.cm-rhud button[aria-pressed="true"]{background:var(--red,#e5301f);border-color:transparent}
 .cm-rhud[hidden]{display:none}
 .cm-rhud b{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .cm-rhud strong{font:700 22px/1 "Roboto Condensed","Arial Narrow",sans-serif;color:#fff;background:var(--red,#e5301f);padding:4px 9px}
@@ -548,6 +550,7 @@ html{overflow-x:clip}
 .cm-hero h2.cm-big{margin:16px 0 0;font:700 clamp(44px,9vw,150px)/.92 "Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:#fff;text-wrap:initial}
 .cm-hero .lead{margin:10px 0 0;max-width:min(62ch,60%);font-size:clamp(12px,1.1vw,15px);text-shadow:0 0 8px #000,0 0 3px #000}
 .cm-stage.place{cursor:crosshair}
+.cm-stage.place .cm-pin{pointer-events:none}
 .cm-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .cm-tools select{flex:1 1 100%;min-width:0;background:#0a0a0a;color:#fff;border:1px solid var(--line);padding:8px 10px;font:600 12px var(--mono)}
 .cm-hint{position:absolute;right:16px;bottom:14px;z-index:3;font:600 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#8a8fb0;pointer-events:none}
@@ -1840,7 +1843,7 @@ function normalize(d){
   if (d.cityMap && Array.isArray(d.cityMap.marks)) o.cityMap.marks = d.cityMap.marks.filter(m => m && typeof m === "object").slice(0, 60).map(m => {
     const nn = (v, lo, hi) => typeof v === "number" && isFinite(v) ? Math.max(lo, Math.min(hi, v)) : 0;
     return {id: str(m.id) || ("mk" + Math.random().toString(36).slice(2, 8)), n: str(m.n).slice(0, 120), t: str(m.t).slice(0, 160), d: str(m.d).slice(0, 4000),
-      x: nn(m.x, -100, 100), z: nn(m.z, -64, 64), k: ["", "loc", "corp", "hot", "scar"].includes(m.k) ? m.k : "",
+      x: nn(m.x, -260, 260), z: nn(m.z, -260, 260), k: ["", "loc", "corp", "hot", "scar"].includes(m.k) ? m.k : "",
       p: Number.isInteger(m.p) ? Math.max(0, Math.min(39, m.p)) : 0, to: Number.isInteger(m.to) ? Math.max(-1, Math.min(39, m.to)) : -1, cat: str(m.cat).slice(0, 24)};
   });
   if (d.cityMap && Array.isArray(d.cityMap.periods) && d.cityMap.periods.some(x => x && typeof x === "object")) o.cityMap.periods = d.cityMap.periods.filter(x => x && typeof x === "object").slice(0, 40).map(x => ({name: str(x.name).slice(0, 80), hint: str(x.hint).slice(0, 400)}));
@@ -5025,7 +5028,8 @@ var PRUNED={};function pk(a,b){return a<b?a+"|"+b:b+"|"+a;}
   for(iz=-15;iz<=15;iz+=ROAD)for(ix=-22;ix<22;ix++){var z0=iz*STEP,x0=ix*STEP,x1=(ix+1)*STEP;if(!noCar(x0,z0,x1,z0)&&okP(x0,z0)&&okP(x1,z0)&&!water(x0,z0)&&!water(x1,z0)&&!(canal(x0,z0)&&canal(x1,z0)))add(ix+","+iz,(ix+1)+","+iz,[x0,z0],[x1,z0]);}
   var anc={"0,-12":1,"-10,-10":1};HW.forEach(function(h){if(h)anc[h[0]+","+h[1]]=1;});
   for(var ch=true;ch;){ch=false;Object.keys(adj).forEach(function(k){var n=adj[k],ks=Object.keys(n.e);if(ks.length!==1||anc[k]||ringD(n.x,n.z)<7)return;var o=ks[0];PRUNED[pk(k,o)]=1;delete n.e[o];delete adj[o].e[k];ch=true;});}})();
-function walkway(x0,z0,x1,z1){if(water((x0+x1)/2,(z0+z1)/2)||!inside((x0+x1)/2,(z0+z1)/2))return;var l=hyp(x1-x0,z1-z0),ux=(x1-x0)/l,uz=(z1-z0)/l;segQ(plazaP,x0,z0,x1,z1,.9,.05);
+var walks=[],parkPaths=[];
+function walkway(x0,z0,x1,z1){if(water((x0+x1)/2,(z0+z1)/2)||!inside((x0+x1)/2,(z0+z1)/2))return;var l=hyp(x1-x0,z1-z0),ux=(x1-x0)/l,uz=(z1-z0)/l;walks.push([[x0,z0],[x1,z1]]);segQ(plazaP,x0,z0,x1,z1,.9,.05);
   [-1,1].forEach(function(o){lampA.push((x0+x1)/2-uz*1.3*o,1,(z0+z1)/2+ux*1.3*o);});}
 for(ix=-20;ix<=20;ix+=ROAD)for(iz=-15;iz<15;iz++){var x0=ix*STEP,za=iz*STEP,zb=(iz+1)*STEP;if(PRUNED[pk(ix+","+iz,ix+","+(iz+1))]){walkway(x0,za,x0,zb);continue;}if(noCar(x0,za,x0,zb))continue;
   if(inside(x0,za)&&inside(x0,zb)&&(!water(x0,za)||!water(x0,zb))&&!(canal(x0,za)&&canal(x0,zb))&&!(inBay(x0,za)&&inBay(x0,zb))){var hw=ix%10===0?1.7:1.15;quad(roadP,x0-hw,za,x0+hw,zb,.05);dashP.push(x0,.09,za+1.2,x0,.09,za+3.6);if(!water(x0,za+2.6))lampA.push(x0+((iz&1)?1:-1)*(hw+.55),1.3,za+2.6);}}
@@ -5063,7 +5067,7 @@ var LKL=hraw(LKH.x,LKH.z)-.6;
 function hh(x,z){if(inside(x,z))return 0;var rd=ringD(x,z);if(rd<3.4)return 0;var m=hm(x,z)*Math.min(1,(rd-3.4)/4),h=Math.max(.3,hraw(x,z)),d=hyp(x-LKH.x,z-LKH.z);
   if(d<LKH.r+4){var k=Math.max(0,(d-LKH.r)/4);k=k*k*(3-2*k);h=LKL+(h-LKL)*k;}return m*h;}
 // дороги-серпантины: точки идут по склонам, машины ездят и по ним
-var HR=[];
+var HR=[],terrain;
 function hroad(ctrl,o){o=o||{};if(o.fromN)ctrl[0]=[o.fromN.x,o.fromN.z];if(o.toN)ctrl[ctrl.length-1]=[o.toN.x,o.toN.z];
   var cv=new THREE.CatmullRomCurve3(ctrl.map(function(c){return new THREE.Vector3(c[0],0,c[1]);})),L=cv.getLength(),pp=cv.getSpacedPoints(Math.max(2,Math.round(L/2.2)));
   var r={p:pp.map(function(v){return {x:v.x,z:v.z,y:hh(v.x,v.z)+.14};}),from:o.from,to:o.to,fromN:o.fromN,toN:o.toN,n:[]};HR.push(r);return r;}
@@ -5080,7 +5084,8 @@ var R4=hroad([[j2.x,j2.z],[-50,-93],[-50,-97.5]]);
   // рельеф
   var S=2,tp=[];for(x=-90;x<-2;x+=S)for(z=-110;z<-28;z+=S){var a=hh(x,z),b=hh(x+S,z),c=hh(x,z+S),d=hh(x+S,z+S);if(a+b+c+d<.02||inside(x+S/2,z+S/2))continue;
     tp.push(x,a,z,x,c,z+S,x+S,b,z, x+S,b,z,x,c,z+S,x+S,d,z+S);}
-  var g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(tp,3));flat(g,[.07,.1,.075],0,0,0);
+  var g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(tp,3));terrain=new THREE.Mesh(g.clone(),new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));
+  flat(g,[.07,.1,.075],0,0,0);
   // дороги
   var all=[];HR.forEach(function(r){ribbon(r.p,.85,hrP);r.p.forEach(function(p,k){all.push(p);if(k%3===1){var q=r.p[Math.min(k+1,r.p.length-1)],dx=q.x-p.x,dz=q.z-p.z,l=hyp(dx,dz)||1;lampA.push(p.x-dz/l*1.5,p.y+.9,p.z+dx/l*1.5);}});});
   function roadD(x,z){var m=1e9;for(var k=0;k<all.length;k++){var d=hyp(all[k].x-x,all[k].z-z);if(d<m)m=d;}return m;}
@@ -5175,6 +5180,7 @@ solid(hrP,0x2b2b2b);
   var riv=[];for(x=-46;x<=-4;x+=.8)riv.push([x,bot(x)-.9]);PP.push(riv);
   PP.push([[-26,bot(-26)+.2],[-26,bot(-26)-.9],[-25.4,-49.2]]);
   PP.push([[-8,-51.6],[-8,-49.4]]);PP.push([[-8,-46.6],[-8,bot(-8)-.9]]);
+  parkPaths=PP;
   var pathP=[];PP.forEach(function(p){for(var k=1;k<p.length;k++){segQ(pathP,p[k-1][0],p[k-1][1],p[k][0],p[k][1],.32,.06);if(k%5===0){var dx=p[k][0]-p[k-1][0],dz=p[k][1]-p[k-1][1],l=hyp(dx,dz)||1;lampA.push(p[k][0]-dz/l*.7,.8,p[k][1]+dx/l*.7);}}});solid(pathP,0x4a463a);
   function nearPath(x,z,d){for(var a=0;a<PP.length;a++)for(var b=0;b<PP[a].length;b++)if(hyp(PP[a][b][0]-x,PP[a][b][1]-z)<d)return true;return false;}
   // рощи: деревья кучками, между ними открытые поляны
@@ -5229,7 +5235,48 @@ HR.forEach(function(r,ri){var prev=r.from&&NODE[r.from]?NODE[r.from]:null;r.p.fo
 HR.forEach(function(r,ri){[r.from?null:r.n[0],r.to?null:r.n[r.n.length-1]].forEach(function(e){if(!e)return;var best=null,bd=2.5;HR.forEach(function(o,oi){if(oi===ri)return;o.n.forEach(function(n){var d=hyp(n.x-e.x,n.z-e.z);if(d<bd){bd=d;best=n;}});});if(best)link(e,best);});});
 (function(){var rn=RING.map(function(p,i){return nd("ring"+i,p.x,p.z);});for(var i=0;i<rn.length;i++)link(rn[i],rn[(i+1)%rn.length]);
   NL.slice().forEach(function(n){if(n.e.length!==1||!inside(n.x,n.z)||/^ring|^hr|^hw/.test(Object.keys(NODE).find(function(k){return NODE[k]===n;})||""))return;
-    var best=null,bd=7;rn.forEach(function(r){var d=hyp(r.x-n.x,r.z-n.z);if(d<bd){bd=d;best=r;}});if(best&&bd>.3){link(n,best);var tmp=[];segQ(tmp,n.x,n.z,best.x,best.z,1.15,.052);solid(tmp,0x191919);}});})();
+    var best=null,bd=7;rn.forEach(function(r){var d=hyp(r.x-n.x,r.z-n.z);if(d<bd){bd=d;best=r;}});if(best){link(n,best);var tmp=[];segQ(tmp,n.x,n.z,best.x,best.z,1.15,.052);solid(tmp,0x191919);}});})();
+// Короткие съезды с кольцевой к проспектам и вылетным трассам.
+(function(){
+  var strips=[], lanes=[];
+  Object.keys(NODE).filter(k=>/^-?\d+,/.test(k)).forEach(function(k){
+    var n=NODE[k], best=null, dist=2.1;
+    RING.forEach(function(p,i){
+      var d=hyp(n.x-p.x,n.z-p.z);
+      if(d<dist){best=NODE["ring"+i];dist=d;}
+    });
+    if(best&&!n.e.includes(best)){
+      link(n,best);
+      segQ(strips,n.x,n.z,best.x,best.z,1.05,.056);
+    }
+  });
+  // Узкие проезды между рядами домов. Оба конца должны выходить на проспект.
+  function mid(a,b){
+    var m=nd("lane"+NL.length,(a.x+b.x)/2,(a.z+b.z)/2);
+    a.e.splice(a.e.indexOf(b),1);b.e.splice(b.e.indexOf(a),1);
+    link(a,m);link(m,b);return m;
+  }
+  for(let x=-15;x<15;x+=5)for(let z=-10;z<10;z+=5){
+    let node=(i,j)=>NODE[(x+i)+","+(z+j)];
+    let center=null;
+    for(let vertical of [true,false]){
+      let at=(i,j)=>vertical?node(i,j):node(j,i);
+      let a=at(2,0),b=at(3,0),c=at(2,5),d=at(3,5);
+      if(!a||!c||!a.e.includes(b)||!c.e.includes(d))continue;
+      let clear=true;
+      for(let j=1;j<5;j++)for(let i of [2,3]){
+        let px=(x+(vertical?i:j))*STEP,pz=(z+(vertical?j:i))*STEP;
+        if(reserved(px,pz)||blocked(px,pz)||canal(px,pz)||scarAt(px,pz)||districtOf(px,pz)===9||ringD(px,pz)<3.7)clear=false;
+      }
+      if(!clear)continue;
+      let start=mid(a,b),end=mid(c,d);
+      if(!center)center=nd("block"+x+","+z,(x+2.5)*STEP,(z+2.5)*STEP);
+      link(start,center);link(center,end);
+      segQ(lanes,start.x,start.z,end.x,end.z,.22,.059);
+    }
+  }
+  solid(strips,0x191919);solid(lanes,0x292929);
+})();
 var RN=NL.filter(function(n){return n.e.length;});
 function nextNode(c){var b=c.b,opts=b.e.filter(function(n){return n!==c.a;});if(!opts.length)return c.a;
   if(!b.hr){var flat=opts.filter(function(n){return !n.hr;});if(flat.length&&flat.length<opts.length&&RAND()<.9)opts=flat;}
@@ -5259,18 +5306,112 @@ var RULN=4000,rulG=new THREE.BufferGeometry();rulG.setAttribute("position",new T
 var rulL=new THREE.Line(rulG,new THREE.LineBasicMaterial({color:0xffffff,depthTest:false,transparent:true}));rulL.renderOrder=20;rulL.visible=false;rulL.frustumCulled=false;scene.add(rulL);
 var rulPG=new THREE.BufferGeometry();rulPG.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(6),3));
 var rulP=new THREE.Points(rulPG,new THREE.PointsMaterial({color:RED,size:6,map:GT,transparent:true,depthTest:false,depthWrite:false}));rulP.renderOrder=21;rulP.visible=false;rulP.frustumCulled=false;scene.add(rulP);
-function nearN(p){var b=null,bd=1e9;RN.forEach(function(n){var d=hyp(n.x-p.x,n.z-p.z);if(d<bd){bd=d;b=n;}});return b;}
+// Пешеходная сеть копирует улицы. Машины не попадают на дорожки и мост парка.
+function walkNetwork(){
+  const nodes=RN.map(n=>({x:n.x,y:n.y,z:n.z,e:[]}));
+  const copies=new Map(RN.map((n,i)=>[n,nodes[i]]));
+  RN.forEach((n,i)=>nodes[i].e=n.e.map(v=>copies.get(v)));
+  const paths=[], extra=[];
+  function point([x,z]){
+    let p=nodes.find(n=>hyp(n.x-x,n.z-z)<.001);
+    if(!p){p={x,z,y:0,e:[]};nodes.push(p);}
+    return p;
+  }
+  function join(a,b,draw){
+    if(a===b||a.e.includes(b))return;
+    link(a,b);
+    if(draw)segQ(extra,a.x,a.z,b.x,b.z,.32,.065);
+  }
+  function add(points){
+    const chain=points.map(point);
+    chain.slice(1).forEach((p,i)=>join(chain[i],p));
+    return chain;
+  }
+  walks.forEach(add);
+  // Южный подход к мосту и северный выход на набережную.
+  const shore=riverZ(-26);
+  const bridge=add([[-26,shore-4],[-26,shore+5.5]]);
+  const south=point([-26,-36.4]);
+  join(bridge[1],south,true);
+  for(let j=-7;j<-5;j++)join(point([-26,j*STEP]),point([-26,(j+1)*STEP]),true);
+  // Связываем близкие концы тропинок и пересечения, не срезая через озеро.
+  for(const coords of parkPaths){
+    const chain=add(coords);
+    for(const other of paths){
+      let pair=null,best=2.6;
+      for(const p of chain)for(const q of other){
+        const d=hyp(p.x-q.x,p.z-q.z);
+        if(d<best){best=d;pair=[p,q];}
+      }
+      if(pair)join(...pair,true);
+    }
+    paths.push(chain);
+    for(const p of [chain[0],chain[chain.length-1]]){
+      let best=4.5,near=null;
+      for(const n of RN){
+        const d=hyp(p.x-n.x,p.z-n.z);
+        if(d<best&&n.z<riverZ(n.x)-4){best=d;near=n;}
+      }
+      if(near)join(p,copies.get(near),true);
+    }
+  }
+  join(bridge[0],point([-26,shore-5.1]),true);
+  solid(extra,0x4a463a);
+  return nodes;
+}
+const footNodes=walkNetwork();
+function edgesOf(nodes){
+  const seen=new Set(),edges=[];
+  for(const a of nodes){
+    seen.add(a);
+    for(const b of a.e)if(!seen.has(b))edges.push({a,b});
+  }
+  return edges;
+}
+const routes={car:edgesOf(RN),foot:edgesOf(footNodes)};
+// Проекция на отрезок сохраняет положение между перекрёстками.
+function snap(p,edges){
+  let best=Infinity,hit=null;
+  for(const edge of edges){
+    const {a,b}=edge,dx=b.x-a.x,dz=b.z-a.z;
+    const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz||1)));
+    const x=a.x+t*dx,z=a.z+t*dz,d=hyp(p.x-x,p.z-z);
+    if(d<best){best=d;hit={x,z,y:a.y+t*(b.y-a.y),edge,e:[a,b]};}
+  }
+  return hit;
+}
 function route(s,t){var dist=new Map(),prev=new Map(),done=new Set(),open=[s];dist.set(s,0);
   while(open.length){var bi=0;for(var i=1;i<open.length;i++)if(dist.get(open[i])<dist.get(open[bi]))bi=i;var u=open.splice(bi,1)[0];if(done.has(u))continue;done.add(u);if(u===t)break;
-    u.e.forEach(function(v){if(done.has(v))return;var nd2=dist.get(u)+Math.hypot(v.x-u.x,v.z-u.z,(v.y||0)-(u.y||0));if(!dist.has(v)||nd2<dist.get(v)){dist.set(v,nd2);prev.set(v,u);open.push(v);}});}
+    (t.e.includes(u)?u.e.concat(t):u.e).forEach(function(v){if(done.has(v))return;var nd2=dist.get(u)+Math.hypot(v.x-u.x,v.z-u.z,(v.y||0)-(u.y||0));if(!dist.has(v)||nd2<dist.get(v)){dist.set(v,nd2);prev.set(v,u);open.push(v);}});}
   if(!done.has(t))return null;var path=[t];while(path[0]!==s)path.unshift(prev.get(path[0]));return path;}
-function setRuler(a,b){var pp=rulPG.attributes.position,res=null;rulP.visible=!!a;rulL.visible=!!(a&&b);
-  if(a){var e=b||a;pp.setXYZ(0,a.x,.9,a.z);pp.setXYZ(1,e.x,.9,e.z);pp.needsUpdate=true;}
-  if(a&&b){var s=nearN(a),t=nearN(b),path=s&&t?route(s,t):null,line=[{x:a.x,z:a.z,y:0}],len=0;
-    if(path&&!(s===t&&hyp(a.x-b.x,a.z-b.z)<hyp(a.x-s.x,a.z-s.z)+hyp(b.x-s.x,b.z-s.z)))line=line.concat(path);line.push({x:b.x,z:b.z,y:0});
-    var lp=rulG.attributes.position,n=Math.min(RULN,line.length);for(var i=0;i<n;i++){lp.setXYZ(i,line[i].x,(line[i].y||0)+.9,line[i].z);if(i)len+=hyp(line[i].x-line[i-1].x,line[i].z-line[i-1].z);}
-    lp.needsUpdate=true;rulG.setDrawRange(0,n);res={road:len,direct:hyp(a.x-b.x,a.z-b.z)};}
-  kick();return res;}
+function setRuler(a,b,mode="car"){
+  const ground=p=>({x:p.x,z:p.z,y:hh(p.x,p.z)});
+  const pp=rulPG.attributes.position;
+  rulP.visible=!!a;rulL.visible=false;
+  if(!a)return null;
+  const start=ground(a),end=ground(b||a);
+  pp.setXYZ(0,start.x,start.y+.9,start.z);
+  pp.setXYZ(1,end.x,end.y+.9,end.z);pp.needsUpdate=true;
+  if(!b)return null;
+  const direct=hyp(a.x-b.x,a.z-b.z);
+  let points=[start,end],access=0;
+  if(mode!=="direct"&&direct>1e-8){
+    const s=snap(a,routes[mode]),t=snap(b,routes[mode]);
+    if(!s||!t)return null;
+    const path=s.edge===t.edge?[s,t]:route(s,t);
+    if(!path)return null;
+    points=[start,...path,end];
+    access=hyp(a.x-s.x,a.z-s.z)+hyp(b.x-t.x,b.z-t.z);
+  }
+  const pos=rulG.attributes.position;
+  let length=0;
+  points.forEach((p,i)=>{
+    pos.setXYZ(i,p.x,p.y+.9,p.z);
+    if(i){const q=points[i-1];length+=Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z);}
+  });
+  pos.needsUpdate=true;rulG.setDrawRange(0,points.length);rulL.visible=true;
+  return {length:mode==="direct"?direct:length,access};
+}
 // пролёт героя: быстрый белый росчерк над городом
 var HN=18,hG=new THREE.BufferGeometry(),hCol=new Float32Array(HN*3);for(i=0;i<HN;i++){var hf=Math.pow(1-i/(HN-1),1.6);hCol[i*3]=hf;hCol[i*3+1]=hf;hCol[i*3+2]=hf;}
 hG.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(HN*3),3));hG.setAttribute("color",new THREE.Float32BufferAttribute(hCol,3));
@@ -5390,7 +5531,7 @@ function frame(ts){
   var dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;t+=dt;
   var vis=city.getBoundingClientRect();if(vis.bottom<0||vis.top>innerHeight){run=false;last=0;return;}
   if(!calm&&ts-ST.userT>5000)yawT+=dt*.035;
-  var d=(ST.sel.s===2?MK[ST.sel.i]:ST.sel.s?SC[ST.sel.i]:D[ST.sel.i])||D[0],ft=ST.focus?new THREE.Vector3(d.x,ST.sel.s?0:(d.k==="corp"?16:ST.sel.i===7?24:0),d.z):new THREE.Vector3(-30,4,-6);if(!ST.pan)ST.pan={x:0,z:0};ft.x+=ST.pan.x;ft.z+=ST.pan.z;
+  var d=(ST.sel.s===2?MK[ST.sel.i]:ST.sel.s?SC[ST.sel.i]:D[ST.sel.i])||D[0],ft=ST.focus?new THREE.Vector3(d.x,ST.sel.s?hh(d.x,d.z):(d.k==="corp"?16:ST.sel.i===7?24:0),d.z):new THREE.Vector3(-30,4,-6);if(!ST.pan)ST.pan={x:0,z:0};ft.x+=ST.pan.x;ft.z+=ST.pan.z;
   distT=(ST.focus?base*(ST.sel.s===1?.23:ST.sel.s===2?.29:.32):base)/ST.zoomT;
   var k=calm?1:1-Math.pow(.02,dt);yaw+=(yawT-yaw)*k;dist+=(distT-dist)*k;tgt.lerp(ft,k);
   var pol=(ST.focus?.78:.72)-(cam.aspect<1?.12:0);scene.fog.near=dist*.75;scene.fog.far=dist*2.4;
@@ -5404,7 +5545,7 @@ function frame(ts){
   renderer.render(scene,cam);
   function place(el,x,y,z){v3.set(x,y,z).project(cam);var off=v3.z>1||Math.abs(v3.x)>1.1||Math.abs(v3.y)>1.1;
     el.style.transform="translate("+((v3.x+1)/2*W)+"px,"+((1-v3.y)/2*H)+"px) translate(-13px,-50%)";el.style.visibility=off?"hidden":"visible";}
-  D.forEach(function(d,i){place(pins[i],d.x,d.y,d.z);});SC.forEach(function(s,i){place(spins[i],s.x,4,s.z);});MK.forEach(function(m,i){if(mpins[i])place(mpins[i],m.x,m.k==="scar"?4:8,m.z);});
+  D.forEach(function(d,i){place(pins[i],d.x,d.y,d.z);});SC.forEach(function(s,i){place(spins[i],s.x,4,s.z);});MK.forEach(function(m,i){if(mpins[i])place(mpins[i],m.x,hh(m.x,m.z)+(m.k==="scar"?4:8),m.z);});
   if(calm&&!zmov&&Math.abs(yawT-yaw)<.001&&Math.abs(distT-dist)<.05){run=false;return;}
   requestAnimationFrame(frame);
 }
@@ -5427,10 +5568,12 @@ city.addEventListener("contextmenu",function(e){if(!e.target.closest(".cm-hero [
 city.addEventListener("wheel",function(e){if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoomBy(Math.exp(-e.deltaY*.01),e.clientX,e.clientY);},{passive:false});
 function dispose(){
   if(dead)return;dead=true;off.forEach(function(f){f();});
+  terrain.geometry.dispose();terrain.material.dispose();
   try{scene.traverse(function(o){if(o.geometry)o.geometry.dispose();if(o.material)[].concat(o.material).forEach(function(m){if(m.map)m.map.dispose();m.dispose();});});renderer.dispose();if(renderer.forceContextLoss)renderer.forceContextLoss();}catch(e){}
 }
 function groundAt(cx,cy){var r=city.getBoundingClientRect();cam.updateMatrixWorld();var rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2((cx-r.left)/r.width*2-1,-((cy-r.top)/r.height*2-1)),cam);
-  var o=rc.ray.origin,dr=rc.ray.direction;if(dr.y>-1e-4)return null;var tt=-o.y/dr.y;return {x:o.x+dr.x*tt,z:o.z+dr.z*tt};}
+  var o=rc.ray.origin,dr=rc.ray.direction;if(dr.y>-1e-4)return null;var hit=rc.intersectObject(terrain,false)[0];if(hit)return {x:hit.point.x,z:hit.point.z};
+  var tt=-o.y/dr.y;return {x:o.x+dr.x*tt,z:o.z+dr.z*tt};}
 return {kick:function(){kick();},zoom:zoomBy,ground:groundAt,zoneAt:zoneAt,setRuler:setRuler,setPer:setPer,dispose:dispose};
 }
 function cmPin(cls, label, kind, name, fn){
@@ -5486,32 +5629,40 @@ function viewMap(){
   /* повторное нажатие на уже выбранный объект возвращает общий вид города */
   /* линейка: масштаб города и расстояние между двумя точками */
   const KM = () => (M.kmWide || 32) / 192;
-  const rul = {on: false, a: null, b: null};
+  const rul = {mode:"car", on: false, a: null, b: null};
   const rhud = h("div", {class: "cm-rhud"}); rhud.hidden = true;
   const fmtT = hrs => { const m = Math.max(1, Math.round(hrs * 60)); return m < 60 ? m + " мин" : Math.floor(m / 60) + " ч" + (m % 60 ? " " + (m % 60) + " мин" : ""); };
   function drawRul(){
     stage.classList.toggle("rule", rul.on); rulBtn.classList.toggle("on", rul.on); rhud.hidden = !rul.on;
-    const rr = ctl ? ctl.setRuler(rul.on ? rul.a : null, rul.on ? rul.b : null) : null;
+    const rr = ctl ? ctl.setRuler(rul.on ? rul.a : null, rul.on ? rul.b : null, rul.mode) : null;
     if (!rul.on) return;
     if (!rul.a){ rhud.replaceChildren(h("b", {}, "Линейка"), h("span", {}, "Нажмите первую точку: на карту или на метку")); return; }
     if (!rul.b){ rhud.replaceChildren(h("b", {}, rul.a.n), h("span", {}, "Теперь вторую точку")); return; }
-    const kmD = Math.hypot(rul.a.x - rul.b.x, rul.a.z - rul.b.z) * KM(), km = rr && rr.road ? rr.road * KM() : kmD, fmtK = v => (v < 10 ? v.toFixed(1) : Math.round(v)).toString().replace(".", ",") + " км";
-    rhud.replaceChildren(h("b", {}, rul.a.n + " → " + rul.b.n), h("strong", {}, (km < 10 ? km.toFixed(1) : Math.round(km)).toString().replace(".", ",") + " км"),
-      rr && rr.road ? h("span", {}, "по дорогам · напрямую " + fmtK(kmD)) : null,
-      h("span", {}, "пешком ≈ " + fmtT(km / 5) + " · на машине ≈ " + fmtT(km / 40)),
-      h("button", {type: "button", onclick: e => { e.stopPropagation(); rul.a = rul.b = null; drawRul(); }}, "Сбросить"));
+    const fmtK = v => v < 1 ? Math.round(v*1000) + " м" : v.toFixed(1).replace(".", ",") + " км";
+    const modes = h("div", {class:"cm-modes"}, [["car","На машине"],["foot","Пешком"],["direct","Напрямую"]].map(([key,label]) =>
+      h("button", {type:"button","aria-pressed":String(key===rul.mode),onclick:e=>{
+        e.stopPropagation(); rul.mode=key; drawRul();
+      }},label)));
+    const km = rr ? rr.length*KM() : 0;
+    const hours = rr ? (rul.mode==="foot" ? km/5 : (km-rr.access*KM())/40+rr.access*KM()/5) : 0;
+    const time = rul.mode==="direct" || !rr ? null : h("span",{},km ? "≈ "+fmtT(hours) : "0 мин");
+    rhud.replaceChildren(h("b",{},rul.a.n+" → "+rul.b.n),modes,
+      h("strong",{},rr ? fmtK(km) : "Нет пути"),
+      ...(time ? [time] : []),
+      ...(rr && rr.access*KM()>.05 ? [h("span",{},"Включая подходы по прямой · "+fmtK(rr.access*KM()))] : []),
+      h("button",{type:"button",onclick:e=>{e.stopPropagation();rul.a=rul.b=null;drawRul();}},"Сбросить"));
   }
   function rulPoint(p){ if (!rul.a || rul.b){ rul.a = p; rul.b = null; } else rul.b = p; drawRul(); }
   const rulBtn = h("button", {type: "button", class: "rul", "aria-label": "Линейка: измерить расстояние", title: "Линейка: измерить расстояние", onclick: e => { e.stopPropagation(); rul.on = !rul.on; rul.a = rul.b = null; drawRul(); }}, "км");
   const posOf = (s, i) => { const p = s === 2 ? MK[i] : s === 1 ? CM_POS.s[i] : CM_POS.d[i], d = s === 2 ? MK[i] : s === 1 ? SC[i] : D[i]; return {x: p.x, z: p.z, n: d.n || "Точка"}; };
-  function toggle(s, i){ if (rul.on){ rulPoint(posOf(s, i)); return; } if (cmFocus && cmSel.s === s && cmSel.i === i) showAll(); else pick(s, i); }
+  function toggle(s, i){ if (cmPlacing) return; if (rul.on){ rulPoint(posOf(s, i)); return; } if (cmFocus && cmSel.s === s && cmSel.i === i) showAll(); else pick(s, i); }
   const nav = h("div", {class: "cm-nav"},
     h("button", {type: "button", "aria-label": "Предыдущий район", onclick: () => pick(0, cmSel.s ? 0 : cmSel.i - 1)}, "←"),
     h("button", {type: "button", "aria-label": "Следующий район", onclick: () => pick(0, cmSel.s ? 0 : cmSel.i + 1)}, "→"),
     h("button", {type: "button", class: "all", onclick: showAll}, "Весь город"));
   const stage = h("div", {class: "cm-stage"}, canvas, pinsEl, h("div", {class: "cm-compass", "aria-hidden": "true"}, needle),
     h("div", {class: "cm-zoom"}, h("button", {type: "button", "aria-label": "Приблизить", onclick: () => ctl && ctl.zoom(1.35)}, "+"), h("button", {type: "button", "aria-label": "Отдалить", onclick: () => ctl && ctl.zoom(1 / 1.35)}, "−"), rulBtn), rhud, msg, h("span", {class: "cm-hint"}, cmPlacing ? "Нажмите на карту, куда поставить метку" : "Тянуть: повернуть · Shift + тянуть: сдвинуть · Ctrl + колесо, двойной клик: приблизить"));
-  if (cmPlacing && editing){ stage.classList.add("place"); setTimeout(() => { try{ if (stage.isConnected) stage.scrollIntoView({block: "center", behavior: "smooth"}); }catch(e){} }, 60); } else cmPlacing = false;
+  if (cmPlacing && editing){ rulBtn.disabled=true; stage.classList.add("place"); setTimeout(() => { try{ if (stage.isConnected) stage.scrollIntoView({block: "center", behavior: "smooth"}); }catch(e){} }, 60); } else cmPlacing = false;
   let down = null;
   stage.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; });
   stage.addEventListener("click", e => {
@@ -5539,9 +5690,9 @@ function viewMap(){
     if (!cmPlacing || !ctl || cmSel.s !== 2 || !MK[cmSel.i]) return;
     if (e.target.closest(".cm-zoom,.cm-compass,.cm-pin")) return;
     if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
-    const g = ctl.ground(e.clientX, e.clientY); if (!g) return;
+    const g = ctl.ground(e.clientX, e.clientY); if (!g || Math.max(Math.abs(g.x),Math.abs(g.z)) > 260) return;
     const m = MK[cmSel.i]; cmPlacing = false;
-    change(() => { m.x = Math.max(-100, Math.min(100, Math.round(g.x * 10) / 10)); m.z = Math.max(-64, Math.min(64, Math.round(g.z * 10) / 10)); cmFocus = true; });
+    change(() => { m.x = Math.round(g.x * 10) / 10; m.z = Math.round(g.z * 10) / 10; cmFocus = true; });
   });
   paint();
   const PM = C.pages.map;
@@ -5617,7 +5768,7 @@ function viewMap(){
     editing ? h("label", {class: "cm-km"}, "Ширина города, км ", (() => { const inp = h("input", {type: "number", min: "1", max: "2000", step: "1", value: String(M.kmWide)}); inp.onchange = () => change(() => { const v = parseFloat(inp.value); if (isFinite(v)) M.kmWide = Math.max(1, Math.min(2000, v)); }); return inp; })()) : null,
     addBtn("Добавить место или здание", () => { MK.push({id: "mk" + uid(), n: "Новое место", t: "Место", d: "Что здесь находится.", x: 0, z: 0, k: "loc", p: cmPer, to: -1, cat: ""}); cmSel = {s: 2, i: MK.length - 1}; cmFocus = false; cmPlacing = true; }),
     addBtn("Добавить метку события", () => { MK.push({id: "mk" + uid(), n: "Новая метка", t: "Подпись", d: "Описание метки.", x: 0, z: 0, k: "", p: cmPer, to: -1, cat: ""}); cmSel = {s: 2, i: MK.length - 1}; cmFocus = false; cmPlacing = true; }),
-    h("p", {class: "cm-legend"}, "Восьмиугольники: районы города, линии на земле: их границы. Белые ромбы: места и здания. Красные квадраты: места боёв. Красным выделены корпорации и зоны бедствия. Масштаб: город примерно " + String(M.kmWide).replace(".", ",") + " × " + String(Math.round(M.kmWide * 126 / 192)) + " км, кнопка «км» на карте измеряет расстояние между двумя точками." + (editing ? " Свои места и метки: кнопки ниже карты, затем клик по карте." : "")));
+    h("p", {class: "cm-legend"}, "Восьмиугольники: районы города, линии на земле: их границы. Белые ромбы: места и здания. Красные квадраты: места боёв. Красным выделены корпорации и зоны бедствия. Масштаб: город примерно " + String(M.kmWide).replace(".", ",") + " × " + String(Math.round(M.kmWide * 126 / 192)) + " км, кнопка «км» измеряет расстояние на машине, пешком или напрямую." + (editing ? " Свои места и метки: кнопки ниже карты, затем клик по карте." : "")));
   loadThree().then(T => {
     if (!stage.isConnected) return;
     if (cmCtl) cmCtl.dispose();
