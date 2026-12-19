@@ -1457,7 +1457,7 @@ html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation:none
 .reg-grid{row-gap:32px}
 .reg-card{isolation:isolate;position:relative;display:flex;flex-direction:column;min-width:0}
 .reg-portrait,.registry button.photo,.cpage .fig.cface{
-  position:relative;display:grid;place-items:center;aspect-ratio:3/4;width:100%;height:auto;
+  position:relative;display:grid;place-items:center;aspect-ratio:1/1;width:100%;height:auto;
   align-self:start;flex:none;overflow:hidden;background:color-mix(in srgb,var(--ink) 5%,var(--bg));transition:background .25s
 }
 .reg-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:opacity .28s}
@@ -1577,7 +1577,7 @@ body.on-registry #view{min-height:calc(100svh - 80px)}
   body.on-registry .reg-grid{scroll-margin-top:70px}
 }
 
-.cpage .reg-emblem{aspect-ratio:3/4}
+.registry button.photo img,.cpage .fig.cface img{position:absolute;inset:0;object-fit:cover;object-position:center 30%}
 @media(min-width:721px) and (max-width:980px){
   .cpage .chead.has-face{grid-template-columns:minmax(0,1fr) 27%}
   .cpage .chead h2{font-size:clamp(32px,4.4vw,48px)}
@@ -2565,8 +2565,8 @@ function heroCard(c, i, t, ti){
       (c.power || editing) ? h("span", {class: "power"}, icon("bolt"), ed("span", {}, () => c.power, v => c.power = v, {ph: "Способность"})) : null,
       h("button", {class: "card-go", type: "button", onclick: e => { e.stopPropagation(); openChar(ti, i); }}, editing ? "Открыть и написать историю" : "История героя", icon("arrow")),
       editing ? h("div", {class: "rowtools"},
-        imgButtons(c, "img", "В маске · 600×800", 800),
-        imgButtons(c, "img2", "Без маски · 600×800", 800),
+        imgButtons(c, "img", "В маске · 800×800", 800),
+        imgButtons(c, "img2", "Без маски · 800×800", 800),
         toolBtn("up", "", () => change(() => moveVisibleCharacter(t.chars, i, -1)), "Переместить раньше"),
         toolBtn("down", "", () => change(() => moveVisibleCharacter(t.chars, i, 1)), "Переместить дальше"),
         dangerBtn("Удалить", () => change(() => t.chars.splice(i, 1)))) : null));
@@ -2673,7 +2673,7 @@ function viewCharPage(ti, ci){
   const m = (k, node) => node ? h("div", {}, h("dt", {}, k), h("dd", {}, node)) : null;
   const fsrc = srcOf(c.img2) || (!editing && srcOf(c.img));
   const face = (fsrc || editing) ? h("figure", {class: "fig sq cface"},
-    fsrc ? h("img", {src: fsrc, alt: c.name || "", loading: "lazy", onerror: e => e.target.remove()}) : h("div", {class: "fig-ph"}, "без маски · 600×800"),
+    fsrc ? h("img", {src: fsrc, alt: c.name || "", loading: "lazy", onerror: e => e.target.remove()}) : h("div", {class: "fig-ph"}, "без маски · 800×800"),
     editing ? h("div", {class: "fig-tools"}, (imgButtons(c, "img2", fsrc ? "Сменить" : "Загрузить · без маски", 800, true) || []).filter(Boolean)) : null) : h("div",{class:"reg-portrait reg-emblem","aria-hidden":"true"});
   const row = (c.pic2 || c.pic3 || editing) ? h("div", {class: "pair"}, figSlot(c, "pic2", "sq", "квадрат 1100×1100"), figSlot(c, "pic3", "tall", "вертикальное 880×1100")) : null;
   return h("article", {class: "art cpage", style: teamStyle(t)},
