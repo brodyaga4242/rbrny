@@ -1402,6 +1402,161 @@ html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation:none
 .wb.gf .wb-l:not(.gin):not(.gtouch) .hit{pointer-events:none}
 .wb.gf.hl .wb-n.on{opacity:1}
 .wb-grp{display:none}
+/* Персонажи */
+.reg-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:32px}
+.reg-head .kicker{background:none;color:var(--muted);padding:0;transform:none;font:500 12px/1.3 var(--mono);letter-spacing:.13em;margin-bottom:14px}
+.reg-head .kicker:before{content:"";display:inline-block;width:7px;height:7px;background:var(--red);margin:0 10px 1px 0}
+.reg-head h2{margin:0;font:400 clamp(36px,5.3vw,68px)/1 var(--body);letter-spacing:-.05em}
+.reg-head .subtabs{margin:0 0 4px;gap:22px;flex-shrink:0}
+.reg-head .sub{padding:7px 0;background:none;border:none;color:var(--muted);font:500 12px/1.4 var(--mono);letter-spacing:.045em;box-shadow:none}
+.reg-head .sub[aria-selected=true],.reg-head .sub:hover{color:var(--ink);background:none;box-shadow:inset 0 -1px var(--ink);transform:none}
+.reg-groups,.reg-teams{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.reg-groups{border-block:1px solid var(--line);margin-bottom:26px}
+.registry :is(.reg-groups,.reg-teams) button{border:0;position:relative;background:none;color:var(--muted);cursor:pointer;min-width:0;overflow-wrap:anywhere;transition:color .18s,background .18s}
+.reg-groups button{padding:21px 2px;font:400 clamp(16px,1.8vw,22px)/1.2 var(--body);letter-spacing:-.025em}
+.reg-groups sup{display:inline-block;font:500 11px/1 var(--mono);margin-left:7px;color:var(--dim);letter-spacing:.02em;vertical-align:top}
+.registry :is(.reg-groups,.reg-teams) button:hover,.registry .reg-groups button[aria-pressed=true]{color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.reg-groups button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--red)}
+.reg-groups button[aria-pressed=true] sup{color:var(--ink)}
+.reg-teams{gap:6px;margin:0 0 20px}
+.registry .reg-teams button{padding:12px 0;background:var(--panel);font:500 13px/1.35 var(--mono)}
+.registry .reg-teams button:hover{background:var(--raise)}
+.registry .reg-teams button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.reg-short{display:none}
+.reg-info:empty{display:none}
+.reg-info{margin:0 0 24px;color:var(--muted);font:400 16px/1.5 var(--body);text-wrap:pretty}
+.reg-info p{margin:0;max-width:76ch}
+.reg-info h3,.reg-rest{margin:14px 0;color:var(--ink)}
+.reg-empty{color:var(--muted);text-align:center;padding:56px 10px;border-block:1px solid var(--line)}
+.registry{--cols:5;--gutter:16px}
+.registry .grid,.reg-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gutter)}
+.reg-grid{row-gap:32px}
+.reg-card{isolation:isolate;position:relative;display:flex;flex-direction:column;min-width:0}
+.reg-portrait,.registry button.photo,.cpage .fig.cface{
+  position:relative;display:grid;place-items:center;aspect-ratio:3/4;width:100%;height:auto;
+  align-self:start;flex:none;overflow:hidden;background:color-mix(in srgb,var(--ink) 5%,var(--bg));transition:background .25s
+}
+.reg-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:opacity .28s}
+.reg-portrait img+img{opacity:0}
+.reg-card:is(:hover,:focus-within) img+img{opacity:1}
+.reg-card:is(:hover,:focus-within) .reg-portrait{background:color-mix(in srgb,var(--ink) 8%,var(--bg))}
+.reg-text{padding-top:14px;min-width:0;overflow-wrap:anywhere}
+.reg-text h3{margin:0;text-transform:none;min-width:0}
+.reg-open{display:flex;width:100%;gap:3px;align-items:flex-start;justify-content:space-between;background:none;border:none;font:500 clamp(18px,1.52vw,21px)/1.18 var(--body);letter-spacing:-.033em;color:var(--ink);padding:0;text-align:left;cursor:pointer;overflow-wrap:anywhere;hyphens:auto}
+.reg-open:after{content:"";position:absolute;inset:0;z-index:1}
+.reg-open .ic{width:16px;height:16px;margin:3px 1px 0 0;transform:rotate(-45deg);color:var(--muted);transition:transform .24s,color .24s}
+.reg-meta{margin-top:7px;color:var(--muted);font:400 14px/1.4 var(--body)}
+.reg-power{margin-top:9px;font:500 12px/1.45 var(--mono);color:var(--ink)}
+.reg-card:is(:hover,:focus-within) .reg-open .ic{transform:translate(1px,-1px) rotate(-45deg);color:var(--red)}
+.reg-card:focus-within{outline:2px solid var(--ink);outline-offset:4px}
+.reg-open:focus-visible{outline:none}
+@supports(grid-template-rows:subgrid){
+  .reg-grid{row-gap:0}
+  .reg-card{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start;margin-bottom:32px}
+  .reg-text{display:contents}
+  .reg-text h3{margin-top:14px;grid-row:2}
+  .reg-meta{grid-row:3}
+  .reg-power{grid-row:4}
+}
+.reg-create{width:min(420px,calc(100vw - 32px));margin:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:clamp(18px,4vw,28px)}
+.reg-create::backdrop{background:#000b}
+.reg-create h3{margin:6px 0 22px;font:500 24px/1.2 var(--body);letter-spacing:-.02em;text-transform:none}
+.reg-create p{margin:0;color:var(--muted);font:500 12px/1.4 var(--mono);text-transform:uppercase}
+.reg-create label{display:grid;gap:6px;margin-top:16px;font:500 14px/1.3 var(--body)}
+.reg-create input,.reg-create select{width:100%;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:12px;font:400 16px/1.25 var(--body)}
+.reg-create form>div{display:flex;justify-content:flex-end;gap:10px;margin-top:26px}
+.reg-create button{cursor:pointer;background:transparent;color:var(--ink);padding:11px 16px;font:500 15px/1.2 var(--body);border:1px solid var(--line)}
+.reg-create [type=submit]{background:var(--ink);color:var(--bg)}
+.reg-filter [data-ed]{font:500 15px/1.35 var(--body);align-self:center;max-width:40%;overflow-wrap:anywhere}
+.reg-filter:has([data-ed]){flex-wrap:wrap;row-gap:4px;padding-block:6px}
+.reg-filter{
+  position:sticky;top:calc(var(--registry-rail,49px) + env(safe-area-inset-top,0px));z-index:6;
+  display:flex;gap:26px;align-items:center;margin:0 0 20px;
+  background:var(--bg);border-bottom:1px solid var(--line)
+}
+.registry .reg-groups:has(+ .reg-info:empty + .reg-filter){margin-bottom:0}
+.registry .reg-teams:has(+ .reg-filter){margin-bottom:4px}
+.reg-filter button{position:relative;cursor:pointer;border:none;background:none;text-align:center;
+  font:500 15px/1.35 var(--body);padding:14px 0;color:var(--muted);transition:color .17s}
+.reg-filter button:hover,.reg-filter button[aria-pressed=true]{color:var(--ink)}
+.reg-filter button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:var(--red)}
+.reg-filter button:focus-visible{outline:1px solid var(--ink);outline-offset:-1px}
+.registry :is(.reg-card,.grid .card,.reg-teams button,.reg-groups button,.addcard){scroll-margin-top:calc(118px + env(safe-area-inset-top,0px))}
+@media(max-width:720px){
+  .reg-filter{top:calc(62px + env(safe-area-inset-top,0px));margin-bottom:16px;gap:22px}
+  .reg-filter button{font-size:14px;padding:13px 0}
+}
+.reg-kind{min-width:0;max-width:100%;font:500 14px/1.3 var(--body);color:var(--ink);background:var(--bg);padding:7px 9px;border:1px solid var(--line);cursor:pointer}
+.registry .card-body{padding:12px;gap:10px;overflow-wrap:anywhere}
+.registry .grid .card h3{font-size:18px;text-transform:none}
+.registry .grid .card:before{display:none}
+.registry .grid .card{transform:none}
+.registry .grid .card-go{letter-spacing:0;font-size:12px;text-transform:none}
+.registry .grid .rowtools .imgbtn{max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:12px;padding:8px 5px}
+.registry .grid .power{padding:0;background:transparent}
+.registry .grid .power .ic{display:none}
+.registry .grid .addcard{min-width:0;width:100%;overflow-wrap:anywhere;padding:10px}
+.registry .grid .photo{background:color-mix(in srgb,var(--ink) 10%,var(--bg))}
+
+@media(max-width:979px){.registry{--cols:4;--gutter:14px}}
+@media(max-width:760px){.registry{--cols:3;--gutter:12px}}
+@media(max-width:560px){.registry{--cols:2}.reg-open{font-size:17px}.reg-open .ic{display:none}.reg-power{font-size:12px}.reg-meta{font-size:13px}.registry .card-body{padding:8px}}
+@media(max-width:370px){.reg-open{font-size:16px}.reg-filter button{font-size:13px}}
+
+
+.cpage .chead h2{overflow-wrap:anywhere}
+.cpage .c-alias-big{color:var(--ink);font:500 17px/1.35 var(--mono)}
+.cpage .cmeta{flex-wrap:wrap}
+.cpage .cmeta>div{min-width:0}
+.cpage .cmeta dd{overflow-wrap:anywhere}
+
+@media(max-width:800px){
+  .reg-head{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:16px}
+  .reg-head .subtabs{margin:0}
+
+  .reg-full{display:none}.reg-short{display:inline}
+  .reg-groups{grid-template-columns:1fr 1fr;grid-auto-flow:row;margin-bottom:18px}
+  .reg-groups button{padding:16px 0;font-size:17px}
+  .reg-groups button:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .reg-groups sup{font-size:10px;margin-left:5px}
+}
+@media(max-width:580px){
+  .reg-head h2{font-size:clamp(34px,10.6vw,48px)}
+
+  .reg-info{font-size:15px;margin-bottom:7px}
+  .reg-teams{gap:4px;margin-bottom:15px}
+  .registry .reg-teams button{font-size:15px}
+  .reg-groups{margin-bottom:12px}
+  .reg-groups button{font-size:clamp(14px,4.2vw,17px)}
+}
+@media(prefers-reduced-motion:reduce){.registry *{transition:none!important}}
+
+
+.registry .grid,.registry .grid>*{min-width:0}
+.registry :is(.grid,.reg-info) :is(.edrow,.rowtools){max-width:100%;flex-wrap:wrap}
+
+.registry .reg-info .edrow select{max-width:55vw}
+.cpage .kicker{background:transparent;padding:0;color:var(--muted);transform:none}
+.cpage .kicker:before{content:"";display:inline-block;width:6px;height:6px;background:var(--red);margin:0 9px 1px 0}
+body.on-registry #view{min-height:calc(100svh - 80px)}
+@media(max-width:720px){
+  body.on-registry .hero.has-img.auto{width:100%;min-height:0}
+  body.on-registry:before{content:"";position:fixed;inset:0 0 auto;z-index:11;height:calc(62px + env(safe-area-inset-top,0px));background:var(--bg);border-bottom:1px solid var(--line);pointer-events:none}
+  body.on-registry .hero{margin-top:calc(62px + env(safe-area-inset-top,0px))}
+  body.on-registry #view{min-height:calc(100svh - 112px)}
+  body.on-registry .reg-grid{scroll-margin-top:70px}
+}
+
+.cpage .reg-emblem{aspect-ratio:3/4}
+@media(min-width:721px) and (max-width:980px){
+  .cpage .chead.has-face{grid-template-columns:minmax(0,1fr) 27%}
+  .cpage .chead h2{font-size:clamp(32px,4.4vw,48px)}
+}
+@media(max-width:720px){
+  .cpage .reg-emblem{display:none}
+  .cpage .chead.has-face{grid-template-columns:minmax(0,1fr)}
+}
+
 </style>
 
 <header class="hero">
@@ -1438,118 +1593,7 @@ const PRISTINE = document.documentElement.outerHTML;
      Открыть файл для правки (с компьютера или телефона, не по ссылке http): просто открыть; на хостинге — добавьте ?edit к адресу.
    Всё, что ниже в DEFAULTS, — стартовое содержимое страницы.
    ============================================================ */
-const DEFAULTS = /*DEFAULTS-START*/{
-  site: {
-    name: "Reborn Y",
-    eyebrow: "Текстовая ролевая · супергерои",
-    tagline: "Текстовая ролевая игра о супергероях. Здесь можно познакомиться с командами, героями и правилами.",
-    joinText: "Подать заявку",
-    joinUrl: "",
-    footer: "Набор открыт",
-    heroImage: "",
-    heroAll: true
-  },
-  pages: {
-    home: { kicker: "", title: "Главная", lead: "О проекте и навигация по сайту.", heroImage: "" },
-    nav: { kicker: "Хроники", title: "Хроники", lead: "Сюжет, устройство мира и хронология событий.", heroImage: "" },
-    plot: { kicker: "Канон", title: "Сюжет", lead: "Главные события и линии игры по главам.", heroImage: "" },
-    world: { kicker: "Вселенная", title: "Информация о мире", lead: "Как устроен мир, где происходит действие и по каким законам он живёт.", heroImage: "" },
-    map: { kicker: "Город", title: "Карта города", big: "Октополис", lead: "Октополис с высоты: в центре корпорации и власти, вокруг жилые и рабочие районы, красным отмечены места боёв.", heroImage: "" },
-    timeline: { kicker: "События", title: "Хронология", lead: "Что уже произошло в мире игры.", heroImage: "" },
-    characters: { kicker: "Реестр героев", title: "Персонажи", lead: "Выберите команду, чтобы увидеть её состав.", heroImage: "", tabList: "Герои", tabWeb: "Карта связей" },
-    players: { kicker: "Состав", title: "Игроки", lead: "Все, кто играет в Reborn Y. Нажмите на героя, чтобы открыть его команду.", heroImage: "" },
-    rules: { kicker: "Кодекс", title: "Правила", lead: "Прочитайте перед тем, как подавать заявку.", heroImage: "" },
-    busy: { kicker: "Реестр", title: "Занятые", lead: "", heroImage: "" },
-    tech: { kicker: "Служебное", title: "Радар", lead: "Радар способностей, таблицы и проверка активности.", heroImage: "", tabRadar: "Радар", tabTables: "Таблицы", tabAct: "Проверка активности", secOcc: "Занятые персонажи", secBan: "Запрещённые внешности", secJob: "Биржа труда" },
-    stats: { kicker: "Конструктор", title: "Характеристики", lead: "", heroImage: "" },
-    faq: { kicker: "Вопросы и ответы", title: "FAQ", lead: "Ответы на частые вопросы.", heroImage: "" }
-  },
-  theme: { bg: "#0a0a0a", ink: "#f2ede2", yel: "#f2c230", red: "#e5301f", blue: "#2a52d6", font: "Onest", pieces: true },
-  home: {
-    headline: "Добро пожаловать\nв новый мир",
-    aside: "[ты готов\nвозродиться?]",
-    tags: "супергерои; драма; ориджинал",
-    facts: [
-      { label: "Дата открытия", value: "00.00.2026" },
-      { label: "Жанр", value: "супергероика, драма" },
-      { label: "Фандом", value: "ориджинал" },
-      { label: "Время действия", value: "настоящее время" },
-      { label: "Система игры", value: "эпизодическая" },
-      { label: "Рейтинг", value: "18+" }
-    ],
-    note: "Здесь можно добавить важную пометку об особенностях проекта или игровой системы.",
-    blocks: [],
-    statement: "Герои не рождаются.\nОни возвращаются.",
-    story: "«Здесь можно поставить цитату или эпиграф к вашему сюжету.»\n\nвы открываете глаза. мир вокруг уже не тот, каким вы его помнили.\n\nопишите здесь завязку проекта в несколько абзацев: что случилось, кто эти люди и зачем они здесь."
-  },
-  plotText: "Вставьте сюда текст сюжета: с чего всё началось, что происходит сейчас и куда движется история. Абзацы разделяйте пустой строкой.",
-  plot: [{"id": "pl1", "kind": "Радио", "title": "Магнитная буря, говорят они", "text": "Утренний эфир. Мир слышит о вспышке и пожимает плечами.", "img": "", "anim": "rise", "ago": 150, "view": "people", "form": "radio", "head": "Утренний эфир", "body": "Ведущий: «Если у вас сегодня сбоит приёмник, это не вы, это небо.»\nУчёный: «Ничего опасного для людей мы не видим.»", "long": "Утренний выпуск начался как обычно: прогноз погоды, пробки на мосту, шутка ведущего про кота. Около семи он сказал, что ночью небо над городом светилось. Слушатели писали в студию: у кого-то сбоили часы, у кого-то выбивало пробки.\n\nК девяти пригласили учёного. Он говорил ровно и долго про магнитную бурю, но ни слова про людей. Ведущий его об этом не спросил.\n\nПоследняя новость заняла сорок секунд: в городской больнице несколько женщин поступили с одинаковым жаром. Затем снова погода."}, {"id": "pl2", "kind": "Лаборатория", "title": "Журнал наблюдений обсерватории", "text": "Ночная запись приборов. Цифры не сходятся с версией о буре.", "img": "", "anim": "rise", "ago": 150, "view": "science", "form": "lab", "head": "Обсерватория №2 · журнал", "body": "Всплеск 03:12. Источник вне магнитосферы.\nСбой хронометров: 4 из 9.\nКомментарий дежурного: «Не буря».", "long": "Дежурный астроном записывал показания каждые десять минут. В 03:12 стрелки магнитометра ушли за пределы шкалы, но форма всплеска не похожа ни на одну известную бурю: слишком резкий фронт, слишком быстрый спад.\n\nУтром он положил журнал на стол начальнику. Начальник прочитал, закрыл и сказал, что для печати годится версия о магнитной буре. Копию страницы астроном оставил у себя."}, {"id": "pl3", "kind": "Записка", "title": "Служебная записка санитарного инспектора", "text": "Короткая заметка о больнице. Попала в закрытую папку.", "img": "", "anim": "rise", "ago": 149, "view": "closed", "form": "secret", "head": "Записка · санитарный инспектор", "body": "Больница №3, 14 пациенток, жар без причины.\nСовпадение сроков с «бурей» считаю неслучайным.\nПрошу не передавать в печать.", "long": "Инспектор приехал в больницу по обычной жалобе на сквозняки и остался на три часа. Он опросил дежурных сестёр и выяснил, что всем пациенткам сорок лет или меньше, все они в положении или недавно родили.\n\nВ записке он просит не передавать сведения в прессу до выяснения. Через неделю записка вернулась с резолюцией «в архив»."}, {"id": "pl4", "kind": "Лаборатория", "title": "Образцы крови пациенток, серия 1", "text": "Первый лабораторный отчёт. Находка есть, объяснения нет.", "img": "", "anim": "rise", "ago": 140, "view": "science", "form": "lab", "head": "Лаборатория №4 · отчёт", "body": "Образцы 1–14: изменённый белок.\nДоли совпадения: 0.97.\nВывод: требуется наблюдение потомства.", "long": "Во всех образцах найден один и тот же белок, которого нет в справочниках. Он не похож ни на вирусный, ни на токсин. Ничего подобного раньше не публиковали.\n\nЛаборант предложил назвать находку временным индексом, чтобы не спорить о происхождении. Заведующий согласился, но попросил не писать слово «геном» ни в заголовке, ни в выводах."}, {"id": "pl5", "kind": "Газета", "title": "Дети, которые не болеют", "text": "Заметка о странных малышах в одном квартале.", "img": "", "anim": "rise", "ago": 132, "view": "people", "form": "paper", "head": "Дети, которые не болеют", "body": "В доме на Мельничной семь семей, и ни один малыш не простудился за зиму. Соседи говорят, что это хороший воздух. Врач из районной поликлиники просил не писать лишнего.", "long": "Редакция получила письмо от жительницы Мельничной: её дочери полтора года, и она уже трижды сдвигала игрушку взглядом. Мы проверили адрес. Игрушка действительно стояла не там, где её оставили.\n\nМать просит не называть фамилию. Мы не называем. Врач из поликлиники сказал, что дети бывают разные, а читатели всё равно разные письма пишут."}, {"id": "pl6", "kind": "Закон", "title": "Постановление о карантине в больницах", "text": "Первый акт, который прямо не называет причин.", "img": "", "anim": "rise", "ago": 128, "view": "power", "form": "law", "head": "Постановление № 17", "body": "Ст. 1. Больницам вести учёт пациенток с повышенной температурой неясной этиологии.\nСт. 2. Сведения не разглашать.", "long": "Постановление подписано за один день и опубликовано без обсуждения. В первой статье речь идёт об учёте, во второй о тайне. Слова «болезнь» в тексте нет, хотя карантин вводится именно из-за неё.\n\nЮристы того времени отмечали, что это был первый акт, где государство признавало: происходит нечто, о чём нельзя говорить прямо."}, {"id": "pl7", "kind": "ТВ", "title": "Человек, который поднял мост", "text": "Прямой репортаж: толпа видит силу своими глазами.", "img": "", "anim": "rise", "ago": 110, "view": "people", "form": "tv", "head": "Очевидец · рабочий порта", "body": "«Он просто подошёл и поднял. Не руками, а как будто поманил. Мост пошёл вверх.»", "long": "Репортёр оказался на набережной случайно: снимал сюжет о ремонте. Когда мост просел, он не выключил камеру. Плёнка показывает, как человек в серой куртке выходит вперёд, и пролёт поднимается на его глазах.\n\nВ эфир ушли три минуты. Ведущий потом извинялся за «технический сбой», но запись разошлась по городу копиями быстрее, чем её успели изъять."}, {"id": "pl8", "kind": "ТВ", "title": "Обращение к нации", "text": "Власть успокаивает и просит не верить слухам.", "img": "", "anim": "rise", "ago": 108, "view": "power", "form": "tv", "head": "Обращение · министр внутренних дел", "body": "«Происшествие на набережной было вызвано неисправностью опор. Просим граждан сохранять спокойствие.»", "long": "Через сутки после моста вышло обращение. Министр говорил четыре минуты и ни разу не сказал слово «человек». Опоры, подъёмные механизмы, инженерная ошибка.\n\nНа улицах это обращение хорошо запомнили: именно после него впервые заговорили, что власть знает больше. Фразу «сохраняйте спокойствие» стали шутя повторять в очередях."}, {"id": "pl9", "kind": "Записка", "title": "Протокол закрытого комитета", "text": "Власть признаёт друг перед другом то, что скрывает от всех.", "img": "", "anim": "rise", "ago": 95, "view": "closed", "form": "secret", "head": "Протокол · заседание № 3", "body": "Присутствовали: 5 членов.\nВопрос: масштаб явления.\nРешение: считать явление наследственным.", "long": "На заседании впервые прозвучало слово «наследственное». Комитет рассмотрел список из шестидесяти семей и пришёл к выводу, что подобные случаи будут повторяться.\n\nПротокол велено было хранить в сейфе, а копии не делать. Одну копию всё же сделал секретарь комитета. Позже она оказалась в архиве."}, {"id": "pl10", "kind": "Закон", "title": "Закон о регистрации одарённых", "text": "Первые статьи закона, который изменил жизнь миллионов.", "img": "", "anim": "rise", "ago": 70, "view": "power", "form": "law", "head": "Закон № 214 · ст. 1–4", "body": "Ст. 1. Лицо, проявившее необычные способности, обязано встать на учёт.\nСт. 2. Учёт ведёт ведомство по делам одарённых.", "long": "Закон принят большинством в один голос. Вторая статья создаёт отдельное ведомство, которое должно хранить сведения о каждом носителе. Четвёртая определяет штраф за уклонение от регистрации.\n\nДебаты в зале заседаний длились девять дней. Противники закона предупреждали о клейме, сторонники говорили о защите. На последней минуте голосования один депутат покинул зал, и это решило исход."}, {"id": "pl11", "kind": "Лаборатория", "title": "Методика классификации способностей", "text": "Лаборатория пытается свести невозможное к таблице.", "img": "", "anim": "rise", "ago": 55, "view": "science", "form": "lab", "head": "Институт одарённости · методика", "body": "Класс A: воздействие на предметы.\nКласс B: изменения организма.\nКласс C: прочее. Спорных: 31%.", "long": "Методика разделила все наблюдаемые способности на три класса. Учёные признавали в предисловии, что треть случаев не вписывается ни в один из них.\n\nКласс «прочее» вскоре превратился в самый обсуждаемый: туда писали всё, что не хотели объяснять. Через несколько лет его просто разделили на ещё три класса, а прежние данные пересчитали."}, {"id": "pl12", "kind": "Газета", "title": "Письма читателей: мой сын отмечен", "text": "Люди пишут, как закон вошёл в их семьи.", "img": "", "anim": "rise", "ago": 40, "view": "people", "form": "paper", "head": "Мой сын отмечен", "body": "«Сын вернулся из ведомства с бумагой. Говорит, что теперь он учтён. Я не знаю, плакать мне или радоваться.»", "long": "Мы получили более четырёхсот писем после вступления закона в силу. Одни родители благодарят государство за заботу, другие обвиняют его в том, что детей забирают в «особые классы».\n\nПисьмо, которое мы печатаем, принадлежит женщине из рабочего района. Она не просит ничего, кроме одного: чтобы её мальчика не называли «номером»."}, {"id": "pl13", "kind": "Газета", "title": "Беспорядки на площади", "text": "Народ выходит на улицы против списков.", "img": "", "anim": "rise", "ago": 25, "view": "people", "form": "paper", "head": "Беспорядки на площади", "body": "Вчера вечером на центральной площади собралось около трёх тысяч человек. Они требовали отмены закона о регистрации. Полиция применила силу.", "long": "По словам очевидцев, сначала в толпе были только родители. К вечеру подошли студенты, затем рабочие с соседних заводов. Лозунги менялись, но главный оставался прежним: «Не считайте нас».\n\nПолиция сообщила о десятках задержанных. Редакция располагает фотографиями, которые не вошли в номер по требованию цензора."}, {"id": "pl14", "kind": "Записка", "title": "Меморандум: неучтённое поколение", "text": "Власть признаёт, что часть носителей никогда не регистрировалась.", "img": "", "anim": "rise", "ago": 18, "view": "closed", "form": "secret", "head": "Меморандум · для членов кабинета", "body": "По оценке ведомства, учтено менее 60% носителей.\nНеучтённые группы действуют автономно.\nРекомендуется: наблюдение без огласки.", "long": "Меморандум составлен для узкого круга и напечатан на бумаге без водяных знаков. В нём сказано, что регистрация провалилась: многие семьи скрывали способности детей, а самих детей прятали.\n\nАвтор предлагает не ужесточать закон, а перейти к тихому наблюдению. Он признаёт, что это решение опасно, но называет его меньшим из зол."}, {"id": "pl15", "kind": "Лаборатория", "title": "Итоговый отчёт: маркер наследственности", "text": "Наука окончательно подтверждает то, что подозревали сто лет.", "img": "", "anim": "rise", "ago": 10, "view": "science", "form": "lab", "head": "Институт генетики · итоговый отчёт", "body": "Маркер найден у 41% обследованных.\nПередача по женской линии.\nПроявление: от рождения до 60 лет.", "long": "Отчёт подтверждает, что способность передаётся по женской линии и может проявиться через несколько поколений. Это значит, что даже самые «обычные» семьи могут оказаться носителями.\n\nАвторы отчёта просили не публиковать его целиком. Публично прозвучали только общие выводы, а таблицы остались в архиве института."}, {"id": "pl16", "kind": "Радио", "title": "Эфир: герой сорвался", "text": "Люди слышат новость и не знают, кому верить.", "img": "", "anim": "rise", "ago": 3, "view": "people", "form": "radio", "head": "Экстренный выпуск", "body": "Диктор: «Один из самых известных героев потерял контроль. Просим жителей центра остаться дома.»\nСлушатель: «Кто именно?»\nДиктор: «Информации нет.»", "long": "Экстренный выпуск вышел в одиннадцать вечера. Диктор читал по бумажке и дважды сбивался. В студию звонили сотни людей, но в эфир попал один звонок: женщина спросила, кто именно, и ей ответили, что информации нет.\n\nНа следующий день на улицах стали говорить, что виноваты все со способностями. Первые камни полетели в витрины уже к обеду."}, {"id": "pl17", "kind": "ТВ", "title": "Заявление мэрии", "text": "Власть обещает порядок и не называет имён.", "img": "", "anim": "rise", "ago": 2, "view": "power", "form": "tv", "head": "Заявление · мэр города", "body": "«Город под контролем. Происшествие в центре носит локальный характер. Просим граждан не поддаваться панике.»", "long": "Мэр выступил в прямом эфире, стоя у окна, за которым ещё дымилось здание. Он говорил пять минут и ни разу не произнёс имя героя.\n\nПозже выяснилось, что заявление готовили три часа и переписывали дважды: сначала фраза «герой» была заменена на «человек», потом слово «человек» убрали вовсе."}],
-  plotEras: [{"name": "Вспышка", "from": 150, "to": 149, "intro": "Небо над городами светится, связь сбоит, а мир уверен, что это магнитная буря. Власть успокаивает, наука измеряет, улица шутит. И только в самых дальних папках уже лежит первая записка о больнице."}, {"name": "Нулевое поколение", "from": 149, "to": 120, "intro": "Рождаются первые дети, которые не болеют и странно себя ведут. Врачи собирают образцы, власть вводит карантины, а родители боятся говорить вслух о том, что видят дома."}, {"name": "Первый открытый супер", "from": 120, "to": 80, "intro": "Человек впервые показывает силу на глазах у толпы. Мир делится на тех, кто хочет героя, и тех, кто хочет закон. Закрытые комитеты уже знают больше, чем говорят в эфире."}, {"name": "Эпоха регистрации", "from": 80, "to": 30, "intro": "Государство пытается всё посчитать. Появляются законы о регистрации, методики классификации и очереди перед кабинетами. Для одних это защита, для других клеймо."}, {"name": "Раскол", "from": 30, "to": 5, "intro": "Выясняется, что часть носителей никто не учёл. Площади, меморандумы, итоговые отчёты. Каждая сторона уверена, что говорит от имени всего мира."}, {"name": "Сейчас", "from": 5, "to": 0, "intro": "Самый легендарный герой «взбесился», и люди не знают, кто из пятёрки. Народ озлоблен на всех со способностями, власть молчит, закрытые документы шепчут о том, что это давно предсказывали."}],
-  plotViews: [{"id": "power", "name": "Власть", "color": "#4aa3ff"}, {"id": "science", "name": "Наука", "color": "#46d39a"}, {"id": "people", "name": "Народ", "color": "#ffb84a"}, {"id": "closed", "name": "Закрыто", "color": "#ff5d5d"}],
-  plotForms: [{"id": "paper", "name": "Газета", "look": "paper"}, {"id": "radio", "name": "Радио", "look": "radio"}, {"id": "tv", "name": "ТВ", "look": "tv"}, {"id": "law", "name": "Закон", "look": "law"}, {"id": "lab", "name": "Лаборатория", "look": "lab"}, {"id": "secret", "name": "Записка", "look": "secret"}],
-  world: [
-    { title: "Общая картина", text: "Время, место и главная особенность вашего мира.", body: "Здесь начинается статья. Расскажите подробно об этой части мира: что это, как возникло и почему важно для героев.", body2: "Продолжение статьи: детали, примеры, связи с другими частями мира.", wide1: "", sq1: "", sq2: "", wide2: "" },
-    { title: "Локации", text: "Ключевые места, где разворачивается действие.", body: "Опишите места: как они выглядят, кто там бывает, что там можно найти.", body2: "", wide1: "", sq1: "", sq2: "", wide2: "" },
-    { title: "Фракции", text: "Организации и группы, их цели и отношения между собой.", body: "Опишите группы: цели, лидеры, союзники и враги.", body2: "", wide1: "", sq1: "", sq2: "", wide2: "" },
-    { title: "Законы мира", text: "Способности, технологии и правила, которые работают в этой вселенной.", body: "Опишите, как работают способности и что в этом мире невозможно.", body2: "", wide1: "", sq1: "", sq2: "", wide2: "" }
-  ],
-  cityMap: {
-    districts: [{"n": "Деловой центр", "t": "Корпорации", "d": "Самые высокие башни в городе принадлежат корпорациям, и свет в их окнах не гаснет. Улицы внизу общие, а вот возможности у людей на них очень разные."}, {"n": "Мэрия", "t": "Власти", "d": "Закон один для всех, и в мэрии любят это повторять. Законы о суперах пишут здесь, а исполняют на улицах. Мэр обедает с директорами корпораций чаще, чем с горожанами."}, {"n": "Технопарк", "t": "Корпорации", "d": "Лаборатории сыворотки. По бумагам любой может записаться в добровольцы, но записываются те, кому нечего терять."}, {"n": "Порт", "t": "Рабочий район", "d": "Доки и склады. Через порт в город везут поддельную сыворотку, и покупают её те, кому настоящая не по карману."}, {"n": "Старый город", "t": "Жилой район", "d": "Кварталы времён первых суперов. Половину домов отстраивали после чужих драк, и не по одному разу."}, {"n": "Спальные районы", "t": "Жилой район", "d": "Миллионы людей без сил. Работают на корпорации, боятся суперов и надеются, что следующий бой пройдёт мимо их улицы."}, {"n": "Низы", "t": "Рабочий район · Зона бедствия", "d": "Район после большого боя. Скорые сюда не едут, герои прилетают поздно, а злодеи остаются жить."}, {"n": "Башня героев", "t": "Герои", "d": "Вторая по высоте башня города. Отсюда герои видят всё вокруг и сами решают, когда прилететь и кого спасать."}, {"n": "Площадь Вспышки", "t": "Центр · массовые события", "d": "Главная площадь города. Здесь проходят праздники, митинги, концерты и казни репутаций в прямом эфире. Экраны вокруг не гаснут никогда."}, {"n": "Центральный парк", "t": "Парк · север за рекой", "d": "Единственный большой лес в городе: озеро, ротонда и дорожки вдоль набережной. Днём здесь гуляют семьи, ночью парк делят бездомные и те, кому нужна встреча без свидетелей."}, {"n": "Тюрьма", "t": "За чертой города", "d": "Тюрьма у западной трассы. Обычные заключённые сидят в старых корпусах, а для суперов построен отдельный блок с подавителями. Побег отсюда был всего один, и о нём не говорят."}, {"n": "Северные холмы", "t": "Элита · за чертой города", "d": "Виллы на склонах за рекой, вдоль серпантинов. Своя охрана, озеро, обсерватория на вершине и вид на весь город: богатые живут рядом с Октополисом, но не в нём."}, {"n": "Ривьера", "t": "Ночная жизнь для богатых", "d": "Набережная напротив парка: казино, клубы, бары на крышах и яхты у причала. Вход по приглашениям, а частная охрана здесь работает лучше полиции."}, {"n": "Департамент полиции", "t": "Власти · правопорядок", "d": "Главное управление полиции Октополиса: штаб, вертолётная площадка и гаражи патрулей. Отдел по делам суперов сидит на верхних этажах, и людей ему всегда не хватает."}, {"n": "Свалка", "t": "За чертой города · рядом с Низами", "d": "Сюда свозят мусор со всего Октополиса и обломки после боёв суперов. Здесь живут те, кого не пустили даже в Низы, и ищут в железе детали от брони героев."}, {"n": "Небесный квартал", "t": "Элита · жилые небоскрёбы", "d": "Несколько стеклянных жилых башен на берегу залива у Делового центра для тех, кто любит жить над городом: консьерж, бассейн на крыше и вертолётная площадка вместо парковки. Отсюда до офиса корпорации пять минут, а окна смотрят на залив, а не на Низы."}],
-    kmWide: 32,
-    screens: {a: "", b: ""},
-    signs: {hq: "REBORN Y", lab: "REBORN LAB", hero: "Y", news: "OCTO NEWS", heroes: "ГЕРОИ РЯДОМ", white: "БАНК; ОТЕЛЬ; NEWS; OCTO; МЕТРО; КИНО", red: "REBORN Y; СЫВОРОТКА; 24/7; Y", slum: "ЛОМБАРД; ЗАЙМЫ; БАР", riv: "КАЗИНО; CLUB; LOUNGE; БАР", police: "ПОЛИЦИЯ", hill: "OCTOPOLIS"},
-    incidents: [{"n": "Бой в Низах", "t": "Погибло 214 · спасено 37", "d": "Два супера дрались четыре часа. Квартал так и не восстановили, а страховку выплатили только корпоративным складам."}, {"n": "Обрушение на Северной", "t": "Погибло 12 · спасено 40", "d": "Герой удержал падающий дом и вывел сорок человек. До соседнего дома он не успел."}, {"n": "Пожар на рынке", "t": "Погибло 6 · спасено 118", "d": "Злодей поджёг рынок, чтобы отвлечь полицию от банка. Банк ограбить не удалось."}],
-    periods: [{"name": "Начало игры", "hint": "Сыворотка только вышла в продажу. Город ещё спокоен."}],
-    cats: [{"id": "fight", "name": "Бои", "color": "#e5301f"}, {"id": "power", "name": "Власть", "color": "#4aa3ff"}, {"id": "corp", "name": "Корпорации", "color": "#ffffff"}, {"id": "eco", "name": "Экономика", "color": "#f2c230"}, {"id": "rebuild", "name": "Восстановление", "color": "#46d39a"}],
-    marks: []
-  },
-  timeline: [
-    { date: "Год 0", title: "Событие", text: "Короткое описание события." },
-    { date: "Год 1", title: "Следующее событие", text: "Что изменилось после него." },
-    { date: "Сейчас", title: "Начало игры", text: "С какого момента стартуют игроки." }
-  ],
-  groups: [
-    { id: "civ", name: "Мирные жители", note: "Базовые работы", color: "#33b05a" },
-    { id: "corp", name: "Корпорация", note: "Верхушка, работники, суперы", color: "#4f7cff" },
-    { id: "pos", name: "Пососы", note: "", color: "#ff5fa2" },
-    { id: "vil", name: "Злодеи", note: "", color: "#e2275a" },
-    { id: "solo", name: "Одиночки", note: "", color: "#ffb627" }
-  ],
-  teams: [
-    { name: "Команда 1", group: "corp", tag: "", img: "", color: "#e2275a", about: "Описание первой команды: кто они и чего хотят.",
-      chars: [
-        { name: "Имя героя", power: "Сила / роль", desc: "Короткое описание героя.", player: "Ник игрока", img: "" },
-        { name: "Ещё один герой", power: "Сила / роль", desc: "Короткое описание героя.", player: "Ник игрока", img: "" }
-      ] },
-    { name: "Команда 2", group: "civ", tag: "", img: "", color: "#1aa6c9", about: "Описание второй команды.",
-      chars: [ { name: "Имя героя", power: "Сила / роль", desc: "Короткое описание героя.", player: "Ник игрока", img: "" } ] },
-    { name: "Команда 3", group: "pos", tag: "", img: "", color: "#8d5cf0", about: "Описание третьей команды.",
-      chars: [ { name: "Имя героя", power: "Сила / роль", desc: "Короткое описание героя.", player: "Ник игрока", img: "" } ] },
-    { name: "Команда 4", group: "vil", tag: "", img: "", color: "#33b05a", about: "Описание четвёртой команды.",
-      chars: [ { name: "Имя героя", power: "Сила / роль", desc: "Короткое описание героя.", player: "Ник игрока", img: "" } ] },
-    { name: "Команда 5", group: "solo", tag: "", img: "", color: "#f07a1a", about: "Описание пятой команды.", chars: [] }
-  ],
-  players: [ { nick: "Ник игрока", chars: "Имя героя, Ещё один герой", since: "2026" } ],
-  rules: [
-    { title: "Первое правило", text: "Опишите правило так, как вы хотите его видеть." },
-    { title: "Второе правило", text: "Добавляйте и удаляйте пункты свободно, нумерация обновится сама." }
-  ],
-  busy: {
-    actText: "Здесь можно описать, как проходит проверка активности: как часто, кого и что нужно сделать, чтобы сохранить место.",
-    tables: [
-      { id: "busy1", sec: "occ", title: "Занятые персонажи", cols: ["Персонаж", "Внешность", "Игрок"], rows: [["", "", ""], ["", "", ""]] },
-      { id: "busy2", sec: "ban", title: "Запрещённые внешности", cols: ["Внешность", "Причина"], rows: [["", ""]] },
-      { id: "busy3", sec: "job", title: "Биржа труда", cols: ["Должность", "Описание", "Контакт"], rows: [["", "", ""]] },
-      { id: "busy4", sec: "act", title: "Проверка активности", cols: ["Игрок", "Последний пост", "Статус"], rows: [["", "", ""]] }
-    ]
-  },
-  web: { nodes: [], links: [] },
-  faq: [
-    { q: "Как вступить в игру?", a: "Ответ на вопрос." },
-    { q: "Нужен ли опыт?", a: "Ответ на вопрос." }
-  ],
-  stats: { names: ["Сила", "Ловкость", "Харизма", "Бесстрашие", "Интеллект"], min: 1, max: 5, points: 15 }
-}/*DEFAULTS-END*/;
+const DEFAULTS = /*DEFAULTS-START*/{"site":{"name":"","eyebrow":"","tagline":"","joinText":"","joinUrl":"","footer":"","heroImage":"img/mvtdo0ofbt55.webp","heroAll":true,"heroText":true,"heroDim":0,"heroH":0},"pages":{"home":{"kicker":"","title":"Главная","lead":"О проекте и навигация по сайту.","heroImage":""},"nav":{"kicker":"Хроники","title":"Хроники","lead":"Сюжет, устройство мира и хронология событий.","heroImage":""},"plot":{"kicker":"Канон","title":"Сюжет","lead":"Главные события и линии игры по главам.","heroImage":""},"world":{"kicker":"Вселенная","title":"Информация о мире","lead":"Как устроен мир, где происходит действие и по каким законам он живёт.","heroImage":""},"map":{"kicker":"Город","title":"Карта города","big":"Октополис","lead":"Октополис с высоты: в центре корпорации и власти, вокруг жилые и рабочие районы, красным отмечены места боёв.","heroImage":""},"timeline":{"kicker":"События","title":"Хронология","lead":"Что уже произошло в мире игры.","heroImage":""},"characters":{"kicker":"Октополис","title":"Персонажи","lead":"","heroImage":"","tabList":"Каталог","tabWeb":"Карта связей","filterAll":"Все","filterCanon":"Каноны","filterPlayer":"Неканоны"},"players":{"kicker":"Состав","title":"Игроки","lead":"Все, кто играет в Reborn Y. Нажмите на героя, чтобы открыть его команду.","heroImage":""},"rules":{"kicker":"","title":"Правила","lead":"\u003cp>Ознакомьтесь перед бронированием.&nbsp;\u003c/p>","heroImage":""},"busy":{"kicker":"Реестр","title":"Занятые","lead":"","heroImage":""},"tech":{"kicker":"Служебное","title":"Радар","lead":"Радар способностей, таблицы и проверка активности.","heroImage":"","tabRadar":"Радар","tabTables":"Таблицы","tabAct":"Проверка активности","secOcc":"Занятые персонажи","secBan":"Запрещённые внешности","secJob":"Биржа труда","tabRoulette":""},"stats":{"kicker":"Конструктор","title":"Радар","lead":"","heroImage":""},"faq":{"kicker":"Вопросы и ответы","title":"FAQ","lead":"Ответы на частые вопросы.","heroImage":""}},"theme":{"bg":"#0a0a0a","ink":"#f2ede2","yel":"#f2c230","red":"#e5301f","blue":"#2a52d6","font":"Manrope","pieces":true},"home":{"headline":"\u003cp>добро пожаловать\u003cbr>в \u003ca href=\"#world\">октополис\u003c/a>\u003c/p>","aside":"[ты готов\nвозродиться?]","tags":"супергерои; драма; ориджинал; комедия; фантастика","facts":[{"label":"Дата открытия","value":"00.02.2027"},{"label":"Жанр","value":"супергероика, драма, комедия"},{"label":"Фандом","value":"ориджинал"},{"label":"Время действия","value":"альтернативное настоящее"},{"label":"Система игры","value":"эпизодическая"},{"label":"Рейтинг","value":"18+"}],"note":"","blocks":[{"id":"hb-spec","kind":"specs"},{"id":"9lpbw32","kind":"card","text":"Новый текстовый блок.","bg":"cream","img":"","dim":35,"torn":true,"align":"left","valign":"mid","size":"m","caps":false,"wide":false,"tall":false},{"id":"hb-links","kind":"links"}],"statement":"Герои не рождаются.\nОни возвращаются.","story":"«Здесь можно поставить цитату или эпиграф к вашему сюжету.»\n\nвы открываете глаза. мир вокруг уже не тот, каким вы его помнили.\n\nопишите здесь завязку проекта в несколько абзацев: что случилось, кто эти люди и зачем они здесь."},"plotText":"Вставьте сюда текст сюжета: с чего всё началось, что происходит сейчас и куда движется история. Абзацы разделяйте пустой строкой.","plot":[{"id":"pl1","kind":"Радио","title":"Заключительный эфир мадам инсомнии","text":"Во время ночного эфира радиоведущая Мадам Инсомния одной из первых почувствовала влияние загадочного космического явления на своем теле. Именно эта вспышка стала точкой отсчета — предвестником появления первых супергероев в мире.  А само явление в народе позже прозвали «Жестким Гарри».","img":"","anim":"rise","ago":150,"imgs":[],"layout":"auto","tag":"Эфир мадам Инсомнии","view":"people","form":"radio","head":"НОЧНОЙ ЭФИР","body":"\u003cp>Мадам Инсомния:&nbsp; «Привет, ночной Октополис. В эфире мадам Инсомния. На часах два часа ночи.\u003cbr>Мои любимые полуночники, все, кто не может или не хочет засыпать в эту романтичную ночь, советую подойти поближе к окну. А если вы за рулём — сбавьте скорость и прижмитесь к обочине. Посмотрите в небо»\u003cbr>\u003c/p>","long":"\u003cp>\u003ci>«Привет, ночной Октополис, с вами Мадам Инсомния... На часах час ночи, и, пока весь город мирно спит, я, как обычно, обращаюсь к моим любимым полуночникам: совам, людям с бессонницей, лунатикам, молодым мамам и папам, тусовщикам, трудягам ночных дежурств и водителям — путешественникам, таксистам и дальнобойщикам. Ночь подготовила для нас по-настоящему удивительное представление. Советую подойти к окну, если вы этого еще не сделали, а тем, кто за рулем, сбавить скорость и прижаться к обочине. Задержите дыхание и насладитесь этой картиной.\u003c/i>\u003c/p>\u003cp>\u003ci>Знаете… а ведь я уже однажды видела такую картину во сне. Я падала, падала и падала в это небо, поражающее количеством красок. Сегодня я привела вас в свой сон и безмерно рада поделиться этим с вами, мои дорогие слушатели. Когда смотришь на такое, проблемы в миг становятся пустяками, правда же? На данный момент у этого небесного шедевра нет ни названия, ни объяснения. Но мы были первыми, а возможно и единственными, кому посчастливилось лицезреть его, а значит, имеем полное право дать имя ему. Дать имя\u003c/i>\u003ci>&nbsp;—&nbsp; вдохнуть жизнь\u003c/i>.\u003ci>&nbsp;Звоните мне, я жду ваших вариантов. А пока – трек для тех, кто смотрит в небо и ждет чуда. Оставайтесь на волне…»\u003c/i> — Мадам Инсомния стягивает наушники и откидывается на спинку кресла. За окном радиостанции небо окрасилось в огромные реки багрового и золотого света, а в самом центре этого всего – яркое, холодное голубое свечение. Мадам Инсомнии кажется, будто колоссальное небесное око, чей хозяин явно не из этих мест, рассматривает ее так же внимательно, как и она его. В глазах мадам — рябь, а в ушах стоит гул, похожий на радиопомехи. Она машинально тянется за портсигаром. Свет из окна не столько освещает комнату, сколько натурально вибрирует. От этого зрелища начинает ныть в висках, а на языке появляется сладкий металлический привкус, как перед ударом молнии. Безуспешно чиркая зажигалкой, она в сердцах отбрасывает ее, не справляясь с дрожью в руках. Тело ей не подчиняется.\u003c/p>\u003cp>Время замедляется.\u003c/p>\u003cp>Её охватывает несвойственное желание закричать, позвать на помощь, но крик застревает в горле, превращаясь в хриплый выдох. Ей так страшно оставаться наедине с небесным гостем. Она отчаянно хочет, чтобы хоть одна живая душа, наконец, дозвонилась до радиостанции. В этот момент голубое свечение за окном вспыхивает так ярко, что стены студии становятся прозрачными. И в этом ослепительном свете она чувствует, как что-то внутри неё — глубоко в костях, в самой основе её ДНК — с щелчком распахивается, изучается, преобразуется.\u003cbr>Всего мгновение и напряжение, которое только что скручивало ее органы в тугой узел, отступает. Гул в ушах стихает, сменяя себя вакуумной тишиной. Мадам Инсомния прикрывает глаза рукой, боясь вновь быть ввязанной в неравное соревнование по гляделкам с небесной аномалией.&nbsp;&nbsp;&nbsp;\u003c/p>\u003cp>В этой абсолютной, неестественной тишине студии резко и оглушительно раздается телефонный звонок, разрезая наэлектризованный воздух. Мадам поспешно щелкает по кнопке пульта для ответа.&nbsp;\u003c/p>\u003cp>\u003ci>«Алло!\u003c/i> – орет динамик. Голос громкий, хриплый, полный уличной дерзости. –\u003ci> Мадам Инсомния, слышишь? Явление носит мое имя! Меня зовут Жесткий Гарри!&nbsp; Ж Е С Т К И Й Г А Р Р И!&nbsp; Вы запомните это имя! Я буду сиять ярче той херни в небе! И, кстати, я твой фанат, Инсомния!»\u003c/i>\u003c/p>"},{"id":"pl3","kind":"Записка","title":"Служебная записка санитарного инспектора","text":"Короткая заметка о больнице. Попала в закрытую папку.","img":"","anim":"rise","ago":149,"imgs":[],"layout":"auto","tag":"","view":"closed","form":"secret","head":"Записка · санитарный инспектор","body":"Больница №3, 14 пациенток, жар без причины.\nСовпадение сроков с «бурей» считаю неслучайным.\nПрошу не передавать в печать.","long":"Инспектор приехал в больницу по обычной жалобе на сквозняки и остался на три часа. Он опросил дежурных сестёр и выяснил, что всем пациенткам сорок лет или меньше, все они в положении или недавно родили.\n\nВ записке он просит не передавать сведения в прессу до выяснения. Через неделю записка вернулась с резолюцией «в архив»."},{"id":"pl4","kind":"Лаборатория","title":"Образцы крови пациенток, серия 1","text":"Первый лабораторный отчёт. Находка есть, объяснения нет.","img":"","anim":"rise","ago":140,"imgs":[],"layout":"auto","tag":"","view":"science","form":"lab","head":"Лаборатория №4 · отчёт","body":"Образцы 1–14: изменённый белок.\nДоли совпадения: 0.97.\nВывод: требуется наблюдение потомства.","long":"Во всех образцах найден один и тот же белок, которого нет в справочниках. Он не похож ни на вирусный, ни на токсин. Ничего подобного раньше не публиковали.\n\nЛаборант предложил назвать находку временным индексом, чтобы не спорить о происхождении. Заведующий согласился, но попросил не писать слово «геном» ни в заголовке, ни в выводах."},{"id":"pl5","kind":"Газета","title":"ПАРЯЩИЙ СПАСАТЕЛЬ","text":"КАК РЕБЕНОК ВЫНЕС ДЕСЯТЬ СИРОТ ИЗ ГОРЯЩЕГО ДЕТСКОГО ДОМА","img":"img/mwc7u454g974.webp","anim":"rise","ago":137,"imgs":[],"layout":"auto","tag":"","view":"people","form":"paper","head":"Дети, которые не болеют","body":"В доме на Мельничной семь семей, и ни один малыш не простудился за зиму. Соседи говорят, что это хороший воздух. Врач из районной поликлиники просил не писать лишнего.","long":"\u003ch3 style=\"text-align:center\">Пока пожарные пробивались через завалы, летающий ребенок организовал воздушный мост из окна приюта “Бедные сиротки”.&nbsp;\u003c/h3>\u003cp>В ночь с 15 на 16 марта в районе пятой авеню разгорелся пожар, затронувший здание детского дома “Бедные сиротки”. Следствие сообщает, что пожар начался на чердаке здания. К моменту прибытия пожарных, дом уже полностью был охвачен пламенем, а пути эвакуации перекрыты. Воспитанники интерната оказались в ловушке.\u003c/p>\u003cp>По словам очевидцев, серьезной трагедии было не избежать, если бы не воспитанник интерната со способностью к левитации. Как сообщает житель соседнего дома: “Представьте, ребенок просто парит в воздухе. Без крыльев или чего-нибудь такого. Это было похоже на сон или фильм про сверхлюдей, только взаправду”.&nbsp;\u003cbr>\u003cbr>По предварительным данным 8-летний Оливер (фамилия не разглашается в интересах следствия) выбил окно пятого этажа и по одному начал спускать детей на землю, где сотрудники служб спасения оказывали им первую помощь. Эвакуация длилась не больше 12 минут, пока несущие конструкции дома не начали угрожать полным обрушением.&nbsp;\u003c/p>"},{"id":"pl6","kind":"Закон","title":"Постановление о карантине в больницах","text":"Первый акт, который прямо не называет причин.","img":"","anim":"rise","ago":128,"imgs":[],"layout":"auto","tag":"","view":"power","form":"law","head":"Постановление № 17","body":"Ст. 1. Больницам вести учёт пациенток с повышенной температурой неясной этиологии.\nСт. 2. Сведения не разглашать.","long":"Постановление подписано за один день и опубликовано без обсуждения. В первой статье речь идёт об учёте, во второй о тайне. Слова «болезнь» в тексте нет, хотя карантин вводится именно из-за неё.\n\nЮристы того времени отмечали, что это был первый акт, где государство признавало: происходит нечто, о чём нельзя говорить прямо."},{"id":"pl7","kind":"ТВ","title":"Человек, который поднял мост","text":"Прямой репортаж: толпа видит силу своими глазами.","img":"","anim":"rise","ago":110,"imgs":[],"layout":"auto","tag":"","view":"people","form":"tv","head":"Очевидец · рабочий порта","body":"«Он просто подошёл и поднял. Не руками, а как будто поманил. Мост пошёл вверх.»","long":"Репортёр оказался на набережной случайно: снимал сюжет о ремонте. Когда мост просел, он не выключил камеру. Плёнка показывает, как человек в серой куртке выходит вперёд, и пролёт поднимается на его глазах.\n\nВ эфир ушли три минуты. Ведущий потом извинялся за «технический сбой», но запись разошлась по городу копиями быстрее, чем её успели изъять."},{"id":"pl8","kind":"ТВ","title":"Обращение к нации","text":"Власть успокаивает и просит не верить слухам.","img":"","anim":"rise","ago":108,"imgs":[],"layout":"auto","tag":"","view":"power","form":"tv","head":"Обращение · министр внутренних дел","body":"«Происшествие на набережной было вызвано неисправностью опор. Просим граждан сохранять спокойствие.»","long":"Через сутки после моста вышло обращение. Министр говорил четыре минуты и ни разу не сказал слово «человек». Опоры, подъёмные механизмы, инженерная ошибка.\n\nНа улицах это обращение хорошо запомнили: именно после него впервые заговорили, что власть знает больше. Фразу «сохраняйте спокойствие» стали шутя повторять в очередях."},{"id":"pl9","kind":"Записка","title":"Протокол закрытого комитета","text":"Власть признаёт друг перед другом то, что скрывает от всех.","img":"","anim":"rise","ago":95,"imgs":[],"layout":"auto","tag":"","view":"closed","form":"secret","head":"Протокол · заседание № 3","body":"Присутствовали: 5 членов.\nВопрос: масштаб явления.\nРешение: считать явление наследственным.","long":"На заседании впервые прозвучало слово «наследственное». Комитет рассмотрел список из шестидесяти семей и пришёл к выводу, что подобные случаи будут повторяться.\n\nПротокол велено было хранить в сейфе, а копии не делать. Одну копию всё же сделал секретарь комитета. Позже она оказалась в архиве."},{"id":"pl10","kind":"Закон","title":"Закон о регистрации одарённых","text":"Первые статьи закона, который изменил жизнь миллионов.","img":"","anim":"rise","ago":70,"imgs":[],"layout":"auto","tag":"","view":"power","form":"law","head":"Закон № 214 · ст. 1–4","body":"Ст. 1. Лицо, проявившее необычные способности, обязано встать на учёт.\nСт. 2. Учёт ведёт ведомство по делам одарённых.","long":"Закон принят большинством в один голос. Вторая статья создаёт отдельное ведомство, которое должно хранить сведения о каждом носителе. Четвёртая определяет штраф за уклонение от регистрации.\n\nДебаты в зале заседаний длились девять дней. Противники закона предупреждали о клейме, сторонники говорили о защите. На последней минуте голосования один депутат покинул зал, и это решило исход."},{"id":"pl11","kind":"Лаборатория","title":"Методика классификации способностей","text":"Лаборатория пытается свести невозможное к таблице.","img":"","anim":"rise","ago":55,"imgs":[],"layout":"auto","tag":"","view":"science","form":"lab","head":"Институт одарённости · методика","body":"Класс A: воздействие на предметы.\nКласс B: изменения организма.\nКласс C: прочее. Спорных: 31%.","long":"Методика разделила все наблюдаемые способности на три класса. Учёные признавали в предисловии, что треть случаев не вписывается ни в один из них.\n\nКласс «прочее» вскоре превратился в самый обсуждаемый: туда писали всё, что не хотели объяснять. Через несколько лет его просто разделили на ещё три класса, а прежние данные пересчитали."},{"id":"pl12","kind":"Газета","title":"Письма читателей: мой сын отмечен","text":"Люди пишут, как закон вошёл в их семьи.","img":"","anim":"rise","ago":40,"imgs":[],"layout":"auto","tag":"","view":"people","form":"paper","head":"Мой сын отмечен","body":"«Сын вернулся из ведомства с бумагой. Говорит, что теперь он учтён. Я не знаю, плакать мне или радоваться.»","long":"Мы получили более четырёхсот писем после вступления закона в силу. Одни родители благодарят государство за заботу, другие обвиняют его в том, что детей забирают в «особые классы».\n\nПисьмо, которое мы печатаем, принадлежит женщине из рабочего района. Она не просит ничего, кроме одного: чтобы её мальчика не называли «номером»."},{"id":"pl13","kind":"Газета","title":"Беспорядки на площади","text":"Народ выходит на улицы против списков.","img":"","anim":"rise","ago":25,"imgs":[],"layout":"auto","tag":"","view":"people","form":"paper","head":"Беспорядки на площади","body":"Вчера вечером на центральной площади собралось около трёх тысяч человек. Они требовали отмены закона о регистрации. Полиция применила силу.","long":"По словам очевидцев, сначала в толпе были только родители. К вечеру подошли студенты, затем рабочие с соседних заводов. Лозунги менялись, но главный оставался прежним: «Не считайте нас».\n\nПолиция сообщила о десятках задержанных. Редакция располагает фотографиями, которые не вошли в номер по требованию цензора."},{"id":"pl14","kind":"Записка","title":"Меморандум: неучтённое поколение","text":"Власть признаёт, что часть носителей никогда не регистрировалась.","img":"","anim":"rise","ago":18,"imgs":[],"layout":"auto","tag":"","view":"closed","form":"secret","head":"Меморандум · для членов кабинета","body":"По оценке ведомства, учтено менее 60% носителей.\nНеучтённые группы действуют автономно.\nРекомендуется: наблюдение без огласки.","long":"\u003cp>Меморандум составлен для узкого круга и напечатан на бумаге без водяных знаков. В нём сказано, что регистрация провалилась: многие семьи скрывали способности детей, а самих детей прятали.\u003cbr>\u003cbr>Меморандум составлен для узкого круга и напечатан на бумаге без водяных знаков. В нём сказано, что регистрация провалилась: многие семьи скрывали способности детей, а самих детей прятали.\u003cbr>\u003c/p>\u003cp>Автор предлагает не ужесточать закон, а перейти к тихому наблюдению. \u003cbr>&nbsp;Он признаёт, что это решение опасно, но называет его меньшим из зол.\u003c/p>"},{"id":"pl15","kind":"Лаборатория","title":"Итоговый отчёт: маркер наследственности","text":"Наука окончательно подтверждает то, что подозревали сто лет.","img":"","anim":"rise","ago":10,"imgs":[],"layout":"auto","tag":"","view":"science","form":"lab","head":"Институт генетики · итоговый отчёт","body":"Маркер найден у 41% обследованных.\nПередача по женской линии.\nПроявление: от рождения до 60 лет.","long":"Отчёт подтверждает, что способность передаётся по женской линии и может проявиться через несколько поколений. Это значит, что даже самые «обычные» семьи могут оказаться носителями.\n\nАвторы отчёта просили не публиковать его целиком. Публично прозвучали только общие выводы, а таблицы остались в архиве института."},{"id":"pl16","kind":"Радио","title":"Эфир: герой сорвался","text":"Люди слышат новость и не знают, кому верить.","img":"","anim":"rise","ago":3,"imgs":[],"layout":"auto","tag":"","view":"people","form":"radio","head":"Экстренный выпуск","body":"Диктор: «Один из самых известных героев потерял контроль. Просим жителей центра остаться дома.»\nСлушатель: «Кто именно?»\nДиктор: «Информации нет.»","long":"Экстренный выпуск вышел в одиннадцать вечера. Диктор читал по бумажке и дважды сбивался. В студию звонили сотни людей, но в эфир попал один звонок: женщина спросила, кто именно, и ей ответили, что информации нет.\n\nНа следующий день на улицах стали говорить, что виноваты все со способностями. Первые камни полетели в витрины уже к обеду."},{"id":"pl17","kind":"ТВ","title":"Заявление мэрии","text":"Власть обещает порядок и не называет имён.","img":"","anim":"rise","ago":2,"imgs":[],"layout":"auto","tag":"","view":"power","form":"tv","head":"Заявление · мэр города","body":"«Город под контролем. Происшествие в центре носит локальный характер. Просим граждан не поддаваться панике.»","long":"Мэр выступил в прямом эфире, стоя у окна, за которым ещё дымилось здание. Он говорил пять минут и ни разу не произнёс имя героя.\n\nПозже выяснилось, что заявление готовили три часа и переписывали дважды: сначала фраза «герой» была заменена на «человек», потом слово «человек» убрали вовсе."},{"id":"4pfsp2b","kind":"Газета","title":"Новый документ","text":"Короткое описание.","img":"img/mwci38k4kmml.webp","anim":"rise","ago":55,"imgs":[],"layout":"wrap","tag":"","view":"people","form":"paper","head":"Заголовок документа","body":"Текст документа.","long":"\u003cp>— Мы стали свидетелями беспрецедентного случая героизма ребенка, — сообщает сотрудник бригады экстренной медицинской помощи, — он рисковал своей жизнью ради спасения детей из горящего дома. С его помощью мы спасли всех. Что касается его полетов… знаете… этим лучше заняться специальным службам.&nbsp;\u003c/p>\u003cp>Мэр города пообещал наградить ребенка за помощь при пожаре, а также поручил ученым изучить экстраординарные. По слухам, руководство интерната может столкнуться с проверкой: как дети с такими способностями оказались в системе обычного приюта.&nbsp;&nbsp;&nbsp;\u003c/p>\u003cp>— Это первый подтвержденный случай человека со способностью (???????)”, — комментирует директор научного центра изучения северного сияния, которое жители Октополиса наблюдали восемь лет назад, — Мы не можем утверждать: один ли такой Оливер или в ближайшее будущее мы будем чаще встречаться с людьми, у которых открылись суперспособности.&nbsp;\u003c/p>\u003cp>Можем ли мы говорить, что есть связь между летающим Оливером и северным сиянием, что мы могли наблюдать 8 лет назад?&nbsp;\u003c/p>\u003cp>\u003cbr>\u003c/p>\u003cp>На данный момент спасенные дети находятся в больнице. Врачи оценивают состояние большинства детей как средней тяжести (отравление продуктами горения). Двое малышей находятся в реанимации в тяжелом состоянии, но медики делают все возможное. На месте работают психологи. Про Оливера информации нет.&nbsp;&nbsp;\u003cbr>\u003cbr>\u003c/p>\u003cp>— Мы стали свидетелями беспрецедентного случая героизма ребенка, — сообщает сотрудник бригады экстренной медицинской помощи, — он рисковал своей жизнью ради спасения детей из горящего дома. С его помощью мы спасли всех. Что касается его полетов… знаете… этим лучше заняться специальным службам.&nbsp;\u003c/p>\u003cp>Мэр города пообещал наградить ребенка за помощь при пожаре, а также поручил ученым изучить экстраординарные. По слухам, руководство интерната может столкнуться с проверкой: как дети с такими способностями оказались в системе обычного приюта.&nbsp;&nbsp;&nbsp;\u003c/p>\u003cp>— Это первый подтвержденный случай человека со способностью (???????)”, — комментирует директор научного центра изучения северного сияния, которое жители Октополиса наблюдали восемь лет назад, — Мы не можем утверждать: один ли такой Оливер или в ближайшее будущее мы будем чаще встречаться с людьми, у которых открылись суперспособности.&nbsp;\u003c/p>\u003cp>Можем ли мы говорить, что есть связь между летающим Оливером и северным сиянием, что мы могли наблюдать 8 лет назад?&nbsp;\u003c/p>\u003cp>\u003cbr>\u003c/p>\u003cp>На данный момент спасенные дети находятся в больнице. Врачи оценивают состояние большинства детей как средней тяжести (отравление продуктами горения). Двое малышей находятся в реанимации в тяжелом состоянии, но медики делают все возможное. На месте работают психологи. Про Оливера информации нет.&nbsp;&nbsp;\u003c/p>\u003cp>\u003cbr>\u003cbr>\u003c/p>\u003cp>ЗАКОН ПРИРАВНИВАЮЩИЙ СУПЕРОВ К ПРИРОДНОМУ ЯВЛЕНИЮ\u003c/p>\u003cp>СИНИЙ ДОМ ОФИЦИАЛЬНО ОБЪЯВИЛ О&nbsp;\u003c/p>"},{"id":"c6ymooq","kind":"Лаборатория","title":"Ученые о последствиях космической вспышки","text":"Ученые научного центра рассказали подробнее о последствиях космической вспышки, поразившей планету в прошлом году.","img":"","anim":"rise","ago":150,"imgs":[],"layout":"auto","tag":"Ученые о вспышке","view":"science","form":"lab","head":"последствия космической вспышки","body":"","long":"\u003cp>Спутники не зафиксировали изменений гравитационного поля после вторжения Излучения «Жесткий Гарри», которое могли наблюдать жители Земли-3000 в период с 01:27 до 03:32 5 января прошлого года. Источником, по одной из версий, являлся сгусток космической пыли, однако эта гипотеза требует проверки. Также обсуждается версия о возможном инопланетном вмешательстве, но она остается дискуссионной и не имеет достаточных подтверждений.\u003cbr>\u003cbr>Врачи обеспокоены не меньше: согласно мета-анализу крупных клинических исследований «Жесткий Гарри» затронул, по предварительным оценкам, 10% всего населения Земли-3000. Генетики сообщают, что у около 700 миллионов человек может быть интегрирован в ДНК чужеродный код. Преждевременно говорить, на что именно влияет мутация, также нельзя однозначно назвать это состояние болезнью, хотя подавляющее большинство пострадавших обращались за помощью в больницу. Единичные летальные исходы пока не удалось связать со вспышкой.&nbsp;\u003c/p>"}],"plotEras":[{"name":"ВСПЫШКА","intro":"Небо над городами светится, связь сбоит, а мир уверен, что это магнитная буря. Власть успокаивает, наука измеряет, улица шутит. И только в самых дальних папках уже лежит первая записка о больнице.","from":150,"to":144},{"name":"Нулевое поколение","intro":"Рождаются первые дети, которые не болеют и странно себя ведут. Врачи собирают образцы, власть вводит карантины, а родители боятся говорить вслух о том, что видят дома.","from":144,"to":119},{"name":"Первый открытый супер","intro":"Человек впервые показывает силу на глазах у толпы. Мир делится на тех, кто хочет героя, и тех, кто хочет закон. Закрытые комитеты уже знают больше, чем говорят в эфире.","from":119,"to":80},{"name":"Эпоха регистрации","intro":"Государство пытается всё посчитать. Появляются законы о регистрации, методики классификации и очереди перед кабинетами. Для одних это защита, для других клеймо.","from":80,"to":30},{"name":"Раскол","intro":"Выясняется, что часть носителей никто не учёл. Площади, меморандумы, итоговые отчёты. Каждая сторона уверена, что говорит от имени всего мира.","from":30,"to":5},{"name":"Сейчас","intro":"Самый легендарный герой «взбесился», и люди не знают, кто из пятёрки. Народ озлоблен на всех со способностями, власть молчит, закрытые документы шепчут о том, что это давно предсказывали.","from":5,"to":0}],"plotViews":[{"id":"power","name":"Власть","color":"#4aa3ff"},{"id":"science","name":"Наука","color":"#46d39a"},{"id":"people","name":"Народ","color":"#ffb84a"},{"id":"closed","name":"Закрыто","color":"#ff5d5d"},{"id":"1lkf8sq","name":"REBORN","color":"#b58cff"}],"plotForms":[{"id":"paper","name":"Газета","look":"paper"},{"id":"radio","name":"Радио","look":"radio"},{"id":"tv","name":"ТВ","look":"tv"},{"id":"law","name":"Закон","look":"law"},{"id":"lab","name":"Лаборатория","look":"lab"},{"id":"secret","name":"Записка","look":"secret"}],"world":[{"id":"ltncvs1","title":"Локации","text":"Ключевые места, где разворачивается действие.","body":"Опишите места: как они выглядят, кто там бывает, что там можно найти.","body2":"","cover":"","wide1":"","sq1":"","sq2":"","wide2":""},{"id":"myl1as3","title":"Фракции","text":"Организации и группы, их цели и отношения между собой.","body":"Опишите группы: цели, лидеры, союзники и враги.","body2":"","cover":"","wide1":"","sq1":"","sq2":"","wide2":""},{"id":"f3bmbxs","title":"Законы мира","text":"Способности, технологии и правила, которые работают в этой вселенной.","body":"Опишите, как работают способности и что в этом мире невозможно.","body2":"","cover":"","wide1":"","sq1":"","sq2":"","wide2":""}],"cityMap":{"districts":[{"n":"Деловой центр","t":"Корпорации","d":"Самые высокие башни в городе принадлежат корпорациям, и свет в их окнах не гаснет. Улицы внизу общие, а вот возможности у людей на них очень разные."},{"n":"Мэрия","t":"Власти","d":"Закон один для всех, и в мэрии любят это повторять. Законы о суперах пишут здесь, а исполняют на улицах. Мэр обедает с директорами корпораций чаще, чем с горожанами."},{"n":"Технопарк","t":"Корпорации","d":"Лаборатории сыворотки. По бумагам любой может записаться в добровольцы, но записываются те, кому нечего терять."},{"n":"Порт","t":"Рабочий район","d":"Доки и склады. Через порт в город везут поддельную сыворотку, и покупают её те, кому настоящая не по карману."},{"n":"Старый город","t":"Жилой район","d":"Кварталы времён первых суперов. Половину домов отстраивали после чужих драк, и не по одному разу."},{"n":"Спальные районы","t":"Жилой район","d":"Миллионы людей без сил. Работают на корпорации, боятся суперов и надеются, что следующий бой пройдёт мимо их улицы."},{"n":"Низы","t":"Рабочий район · Зона бедствия","d":"Район после большого боя. Скорые сюда не едут, герои прилетают поздно, а злодеи остаются жить."},{"n":"Башня героев","t":"Герои","d":"Вторая по высоте башня города. Отсюда герои видят всё вокруг и сами решают, когда прилететь и кого спасать."},{"n":"Площадь Вспышки","t":"Центр · массовые события","d":"Главная площадь города. Здесь проходят праздники, митинги, концерты и казни репутаций в прямом эфире. Экраны вокруг не гаснут никогда."},{"n":"Центральный парк","t":"Парк · север за рекой","d":"Единственный большой лес в городе: озеро, ротонда и дорожки вдоль набережной. Днём здесь гуляют семьи, ночью парк делят бездомные и те, кому нужна встреча без свидетелей."},{"n":"Тюрьма","t":"За чертой города","d":"Тюрьма у западной трассы. Обычные заключённые сидят в старых корпусах, а для суперов построен отдельный блок с подавителями. Побег отсюда был всего один, и о нём не говорят."},{"n":"Северные холмы","t":"Элита · за чертой города","d":"Виллы на склонах за рекой, вдоль серпантинов. Своя охрана, озеро, обсерватория на вершине и вид на весь город: богатые живут рядом с Октополисом, но не в нём."},{"n":"Ривьера","t":"Ночная жизнь для богатых","d":"Набережная напротив парка: казино, клубы, бары на крышах и яхты у причала. Вход по приглашениям, а частная охрана здесь работает лучше полиции."},{"n":"Департамент полиции","t":"Власти · правопорядок","d":"Главное управление полиции Октополиса: штаб, вертолётная площадка и гаражи патрулей. Отдел по делам суперов сидит на верхних этажах, и людей ему всегда не хватает."},{"n":"Свалка","t":"За чертой города · рядом с Низами","d":"Сюда свозят мусор со всего Октополиса и обломки после боёв суперов. Здесь живут те, кого не пустили даже в Низы, и ищут в железе детали от брони героев."},{"n":"Небесный квартал","t":"Элита · жилые небоскрёбы","d":"Стеклянные жилые башни у делового центра для тех, кто любит жить над городом: консьерж, бассейн на крыше и вертолётная площадка вместо парковки. Отсюда до офиса корпорации пять минут, а до Низов один канал."}],"kmWide":32,"screens":{"a":"","b":""},"signs":{"hq":"REBORN Y","lab":"REBORN LAB","hero":"Y","news":"OCTO NEWS","heroes":"ГЕРОИ РЯДОМ","white":"БАНК; ОТЕЛЬ; NEWS; OCTO; МЕТРО; КИНО","red":"REBORN Y; СЫВОРОТКА; 24/7; Y","slum":"ЛОМБАРД; ЗАЙМЫ; БАР","riv":"КАЗИНО; CLUB; LOUNGE; БАР","police":"ПОЛИЦИЯ","hill":"OCTOPOLIS"},"incidents":[{"n":"Бой в Низах","t":"Погибло 214 · спасено 37","d":"Два супера дрались четыре часа. Квартал так и не восстановили, а страховку выплатили только корпоративным складам."},{"n":"Обрушение на Северной","t":"Погибло 12 · спасено 40","d":"Герой удержал падающий дом и вывел сорок человек. До соседнего дома он не успел."},{"n":"Пожар на рынке","t":"Погибло 6 · спасено 118","d":"Злодей поджёг рынок, чтобы отвлечь полицию от банка. Банк ограбить не удалось."}],"periods":[{"name":"Начало игры","hint":"Сыворотка только вышла в продажу. Город ещё спокоен."}],"cats":[{"id":"fight","name":"Бои","color":"#e5301f"},{"id":"power","name":"Власть","color":"#4aa3ff"},{"id":"corp","name":"Корпорации","color":"#ffffff"},{"id":"eco","name":"Экономика","color":"#f2c230"},{"id":"rebuild","name":"Восстановление","color":"#46d39a"}],"marks":[{"id":"mk625lyvk","n":"ДОМ ОТЦЕЛИКОГО","t":"Место","d":"\u003cp>ЗДЕСЬ ЖИВЕТ ОТЦЕЛИКИЙ\u003c/p>","x":-51.3,"z":-64,"k":"loc","p":0,"to":-1,"cat":""}]},"timeline":[{"date":"Год 0","title":"Событие","text":"Короткое описание события."},{"date":"Год 1","title":"Следующее событие","text":"Что изменилось после него."},{"date":"Сейчас","title":"Начало игры","text":"С какого момента стартуют игроки."}],"groups":[{"id":"civ","name":"Мирные жители","note":"","color":"#bebbb5"},{"id":"corp","name":"Корпорация","note":"","color":"#b49a7e"},{"id":"vil","name":"Злодеи","note":"","color":"#cb655c"},{"id":"solo","name":"Одиночки","note":"","color":"#8fa5b1"}],"teams":[{"id":"au3klxs","group":"civ","direct":true,"name":"Мирные жители","tag":"","img":"","color":"#bebbb5","about":"","chars":[{"id":"richie","name":"Ричи Стилс","alias":"","age":"25","power":"Полицейский","desc":"Служит в полиции Октополиса. Сверхспособностей нет.","player":"","story":"","story2":"","img":"","img2":"","pic1":"","pic2":"","pic3":"","kind":"human","stats":[],"canon":true},{"id":"ciena","name":"Ри Сиена","alias":"","age":"29","power":"Адвокат","desc":"Занимается адвокатской практикой и общественной деятельностью. Сверхспособностей нет.","player":"","story":"","story2":"","img":"","img2":"","pic1":"","pic2":"","pic3":"","kind":"human","stats":[],"canon":true},{"id":"shrimp","name":"Лоуд Шримп","alias":"","age":"53","power":"Мэр Октополиса","desc":"","player":"","story":"","story2":"","img":"","img2":"","pic1":"","pic2":"","pic3":"","kind":"human","stats":[],"canon":true}]},{"id":"jxgdf2z","group":"corp","direct":false,"name":"Команда S","tag":"S","img":"","color":"#b49a7e","about":"Команду S называют «Пятёркой». Уже шестьдесят лет её возглавляет Отцеликий.","chars":[{"id":"hbpet0s","name":"Брендон Саннмэн","alias":"Отцеликий","age":"142","power":"Сверхсила, полёт, регенерация","desc":"Шестьдесят лет возглавляет команду S. Сильнейший человек на планете придерживается одного правила — задерживать, никого не убивая.","player":"доступен к бронированию","story":"В двадцать лет Брендона ещё звали Джастисбоем. Он возглавлял команду, которую собрал сам, и прислушивался к старшему товарищу Рейгану Рональдсу. Когда корпорация пообещала, что с её помощью они смогут спасти больше людей, Брендон согласился. Рейган остался на улицах Октополиса.\n\nИмя Отцеликий придумали горожане, когда Брендону исполнилось пятьдесят. Он почти не стареет, быстро восстанавливается после ранений и каждую минуту следит за тем, сколько силы вкладывает в движение.","story2":"","img":"","img2":"","pic1":"","pic2":"","pic3":"","kind":"","stats":[7,6,1,1,1],"canon":true},{"id":"derek","name":"Дерек Пойндекстер","alias":"Мистер Ослепительный","age":"27","power":"Управление светом","desc":"В два года снялся в рекламе детского питания. В двенадцать стал лицом первого детского отряда суперов.","player":"","story":"После инъекции экспериментальной сыворотки Дерек научился впитывать свет кожей. Он может собрать лучи в лазер, поставить световой щит или стать невидимым.\n\nВ восемнадцать лет после скандала с папарацци Дерек на несколько лет исчез с экранов. К публике он вернулся командиром команды A, а позже получил место в S.","story2":"","img":"","img2":"","pic1":"","pic2":"","pic3":"","kind":"","stats":[],"canon":true},{"id":"linda","name":"Линда Мак-Кинли","alias":"Большая Линда","age":"29","power":"Гигантский рост","desc":"Дочь бывшего мэра Октополиса. На день рождения отец подарил ей сыворотку Reborn Y и место в корпорации.","player":"","story":"Линда годами ждала, когда у неё проявится дар. Теперь она может вырасти до гигантских размеров и вернуться к обычному росту. Стать хоть на сантиметр ниже ей так и не удаётся.\n\nПоговаривают, что на личном острове Линды живёт чудовищных размеров пёс Снежок. Спрашивать о его здоровье во время миссии крайне не рекомендуется.","story2":"","img":"","img2":"","pic1":"","pic2":"","pic3":"","kind":"","stats":[],"canon":true},{"id":"jean","name":"Джин Моэм","alias":"Ночная Медсестра","age":"46","power":"Телекинез, невидимость, проход сквозь стены","desc":"Работала в реанимации. В корпорацию пришла после того, как вытащила из-под завалов группу школьников.","player":"","story":"О своём гене Джин узнала ещё при устройстве в больницу. Однажды раненый супер в панике пробил её лазером. Коллеги ввели ей сыворотку, чтобы спасти жизнь.\n\nДжин зарегистрировалась в реестре и вернулась к пациентам. Она прекрасно знала, как спасать людей в больнице. Самих супергероев она терпеть не может.","story2":"","img":"","img2":"","pic1":"","pic2":"","pic3":"","kind":"","stats":[],"canon":true}]},{"id":"squad-a","group":"corp","direct":false,"name":"Команда A","tag":"A","img":"","color":"#b49a7e","about":"","chars":[]},{"id":"squad-b","group":"corp","direct":false,"name":"Команда B","tag":"B","img":"","color":"#b49a7e","about":"","chars":[]},{"id":"squad-c","group":"corp","direct":false,"name":"Команда C","tag":"C","img":"","color":"#b49a7e","about":"","chars":[]},{"id":"squad-d","group":"corp","direct":false,"name":"Команда D","tag":"D","img":"","color":"#b49a7e","about":"","chars":[]},{"id":"squad-e","group":"corp","direct":false,"name":"Команда E","tag":"E","img":"","color":"#b49a7e","about":"","chars":[]},{"id":"5g3uz88","group":"corp","direct":false,"name":"Команда F","tag":"F","img":"","color":"#b49a7e","about":"Сюда попадают новички, бывшие заключённые и те, кто слишком часто ошибается на заданиях. Как только рейтинг растёт, героя могут перевести в другую команду.","chars":[{"id":"isaac","name":"Айзек Салливан","alias":"Ноль","age":"26","power":"Изменение свойств предметов","desc":"Изи может на секунду сделать асфальт мягким и спасти человека, падающего с крыши. В рейтинге суперов он последний.","player":"","story":"Айзек вырос в многодетной семье в Нижнем Октополисе. О героях он знал по комиксам и фильмам, а больше всех обожал Отцеликого. Чтобы оплатить анализ и сыворотку, взял кредит.\n\nПоначалу Айзека определили в команду посильнее. После череды провалов его перевели в F. Долги остались, а теперь ему грозит увольнение.","story2":"","img":"","img2":"","pic1":"","pic2":"","pic3":"","kind":"","stats":[],"canon":true},{"id":"shelley","name":"Шелли Дюваль","alias":"Громила","age":"31","power":"Сверхсила и ускоренный рост мышц","desc":"Может поднять железнодорожный вагон и сдвинуть дом. После каждой миссии, на которой по его вине погибают люди, перестаёт выходить на работу.","player":"","story":"Родители Шелли — знаменитое Убойное Дуо. Пока Стюарт по прозвищу Тяжёлая Рука крушил стены, Наоми обчищала банки и ювелирные магазины.\n\nЗа сердце Громилы после подпольной сыворотки всерьёз опасаются кардиологи. Прежний режим тренировок ему запретили.","story2":"","img":"","img2":"","pic1":"","pic2":"","pic3":"","kind":"","stats":[],"canon":true},{"id":"marcie","name":"Марси Милнер","alias":"Пикси","age":"26","power":"Перемещение через экраны","desc":"Первое публичное выступление Пикси состоялось на деловой встрече её отца. Вместо презентации из проектора раздался детский плач.","player":"","story":"Марси не было и трёх, когда она впервые разобрала собственное тело на информацию. Теперь она может перемещаться между экранами и особенно любит выскакивать из телефона Марвина.\n\nДля выхода ей нужен работающий прибор. Если экран разобьют, Пикси придётся ждать ремонта.","story2":"","img":"","img2":"","pic1":"","pic2":"","pic3":"","kind":"","stats":[],"canon":true},{"id":"monica","name":"Моника Лоу","alias":"Бахула","age":"33","power":"Три дополнительные пары рук, регенерация","desc":"Ведёт блог о материнстве и супергеройстве, пишет песни и первой из команды F претендует на повышение.","player":"","story":"Ещё в школе Моника умела отращивать дополнительные руки. Родители запретили ей делать это даже дома. Теперь она публикует отчёты об успехах команды и то и дело проверяет, что пишут по тегу #team_Bahula.\n\nБахула быстро восстанавливается, сильна, ловка и легко осваивает новое оружие.","story2":"","img":"","img2":"","pic1":"","pic2":"","pic3":"","kind":"","stats":[],"canon":true}]},{"id":"s53x3od","group":"vil","direct":true,"name":"Злодеи","tag":"","img":"","color":"#cb655c","about":"","chars":[{"id":"chester","name":"Честер Вудс","alias":"","age":"","power":"Вездесущность","desc":"Может одновременно находиться во всех местах. Собирает людей под одной крышей и манипулирует ими.","player":"","story":"","story2":"","img":"","img2":"","pic1":"","pic2":"","pic3":"","kind":"","stats":[],"canon":true},{"id":"courtney","name":"Кортни Джилл","alias":"","age":"26","power":"Подчинение воли","desc":"Может управлять намерениями троих людей одновременно. Дальность и длительность воздействия зависят от того, сколько у неё осталось сил.","player":"","story":"Несколько лет Кортни заставляли менять мысли воспитанников интернатов и неудобных для корпорации суперов. Когда она захотела уйти, ей отказали.\n\nУ Кортни есть документы о смерти новорождённой дочери. В гибель девочки она до сих пор не верит.","story2":"","img":"","img2":"","pic1":"","pic2":"","pic3":"","kind":"","stats":[],"canon":true},{"id":"charlie","name":"Чарли Уорд","alias":"","age":"29","power":"Проживание вариантов будущего","desc":"Заранее проживает возможные исходы события. Чем дальше оно во времени, тем больше сил уходит на перебор вариантов. Изменить уже случившееся Чарли не может.","player":"","story":"","story2":"","img":"","img2":"","pic1":"","pic2":"","pic3":"","kind":"","stats":[],"canon":true},{"id":"violet","name":"Виолет Росс","alias":"Снеж","age":"27","power":"Управление водой","desc":"Меняет агрегатное состояние воды. Несколько лет назад после очередной операции по спасению города пропала без вести.","player":"","story":"После первого проявления способности Виолет перевели в закрытое отделение интерната. Там на детях испытывали препараты для развития способностей. Позже она успела побыть героиней в небольшой команде.","story2":"","img":"","img2":"","pic1":"","pic2":"","pic3":"","kind":"","stats":[],"canon":true},{"id":"katsu","name":"Ри Катсу","alias":"","age":"24","power":"Захват чужого тела","desc":"У Ри нет собственного физического тела. Он может на время занять чужое. После его ухода человек ничего не помнит.","player":"","story":"","story2":"","img":"","img2":"","pic1":"","pic2":"","pic3":"","kind":"","stats":[],"canon":true},{"id":"merdi","name":"Мерди Грэнхолм","alias":"","age":"30","power":"Перенос лет жизни","desc":"Прикосновением забирает чужие годы себе. Со смертельно больными всё наоборот — Мерди отдаёт им свои годы. Сколько у него осталось, он не знает.","player":"","story":"","story2":"","img":"","img2":"","pic1":"","pic2":"","pic3":"","kind":"","stats":[],"canon":true}]},{"id":"9jeebrs","group":"solo","direct":true,"name":"Одиночки","tag":"","img":"","color":"#8fa5b1","about":"","chars":[{"id":"reagan","name":"Рейган Рональдс","alias":"","age":"","power":"","desc":"Когда Джастисбой увёл команду в корпорацию, Рейган остался в одиночку патрулировать улицы Октополиса.","player":"","story":"","story2":"","img":"","img2":"","pic1":"","pic2":"","pic3":"","kind":"","stats":[],"canon":true}]}],"players":[{"nick":"Ник игрока","chars":"Имя героя, Ещё один герой","since":"2026"}],"rules":[{"title":"общие правила","text":"\u003col>\u003cli>администрация проекта не несёт ответственность за действия игроков.\u003c/li>\u003cli>рейтинг проекта – nc-21. в нём могут присутствовать эротические и насильственные сцены.\u003c/li>\u003cli>запрещено поднимать политические темы и разжигать конфликты.\u003c/li>\u003cli>запрещено копирование материалов проекта.\u003c/li>\u003cli>запрещена публикация рекламы вне согласования с администрацией (запрещены упоминания других ролевых проектов).\u003c/li>\u003cli>администрация всегда права.\u003c/li>\u003c/ol>"},{"title":"правила бронирования","text":"Добавляйте и удаляйте пункты свободно, нумерация обновится сама."},{"title":"правила анкетирования","text":"\u003col>\u003cli>запрещено видоизменять шаблон анкеты.\u003c/li>\u003cli>после публикации анкеты требуется написать в личные сообщения сообщества.\u003c/li>\u003cli>администрация имеет право отклонить анкету без объяснения причин.\u003c/li>\u003cli>максимальный срок рассмотрения анкеты – 7 дней.\u003c/li>\u003cli>игрок должен иметь в виду, что после написания анкеты на каноничного персонажа, администрация может выслать дополнительные сведения о каноне, влияющие на сюжет. их игрок должен сохранить в секрете.\u003c/li>\u003c/ol>"},{"title":"правила игрового процесса","text":"\u003col>\u003cli>рекомендуемый размер поста – 399 слов.\u003c/li>\u003cli>в начале поста необходимо указать имя персонажа на русском языке.\u003c/li>\u003cli>в ролевой действует эпизодическая система, подразумевающая под собой отыгрыш эпизодов в настоящем времени, соло-игр, флешбэков и au-эпизодов. создание флэшфорвардов запрещено.\u003c/li>\u003cli>при написании анкет/постов, убедительная просьба ориентироваться на каноничную информацию из меню. если вы хотите упоминать чужих персонажей в своих текстах, согласуйте этот момент с их игроками.\u003c/li>\u003c/ol>"}],"busy":{"actText":"Здесь можно описать, как проходит проверка активности: как часто, кого и что нужно сделать, чтобы сохранить место.","tables":[{"id":"busy1","sec":"occ","title":"Занятые персонажи","cols":["Персонаж","Внешность","Игрок"],"rows":[["","",""],["","",""]],"marks":[["","",""],["","",""]],"legend":[{"c":"#33b05a","t":"Свободен"},{"c":"#ffb627","t":"Забронирован"},{"c":"#e2275a","t":"Занят"}]},{"id":"busy2","sec":"ban","title":"Запрещённые внешности","cols":["Внешность","Причина"],"rows":[["",""]],"marks":[["",""]],"legend":[{"c":"#33b05a","t":"Свободен"},{"c":"#ffb627","t":"Забронирован"},{"c":"#e2275a","t":"Занят"}]},{"id":"busy3","sec":"job","title":"Биржа труда","cols":["Должность","Описание","Контакт"],"rows":[["","",""]],"marks":[["","",""]],"legend":[{"c":"#33b05a","t":"Свободен"},{"c":"#ffb627","t":"Забронирован"},{"c":"#e2275a","t":"Занят"}]},{"id":"busy4","sec":"act","title":"Проверка активности","cols":["Персонаж","Игрок","Дата последнего поста","Ссылка на пост","Постов","Статус","Комментарий"],"rows":[["Кими Джонс","Васса","2026-10-30","","","Неактивен",""]],"marks":[["","","","","","",""]],"legend":[{"c":"#33b05a","t":"Свободен"},{"c":"#ffb627","t":"Забронирован"},{"c":"#e2275a","t":"Занят"}]}]},"web":{"nodes":[{"id":"node-richie","cid":"richie","name":"","img":"","x":21,"y":15},{"id":"node-ciena","cid":"ciena","name":"","img":"","x":11,"y":32},{"id":"node-shrimp","cid":"shrimp","name":"","img":"","x":11,"y":52},{"id":"wz54ess","cid":"hbpet0s","name":"","img":"","x":41,"y":19},{"id":"node-derek","cid":"derek","name":"","img":"","x":58,"y":16},{"id":"node-linda","cid":"linda","name":"","img":"","x":74,"y":28},{"id":"node-jean","cid":"jean","name":"","img":"","x":88,"y":15},{"id":"node-isaac","cid":"isaac","name":"","img":"","x":34,"y":39},{"id":"node-shelley","cid":"shelley","name":"","img":"","x":74,"y":49},{"id":"node-marcie","cid":"marcie","name":"","img":"","x":89,"y":37},{"id":"node-monica","cid":"monica","name":"","img":"","x":89,"y":58},{"id":"node-chester","cid":"chester","name":"","img":"","x":11,"y":75},{"id":"node-courtney","cid":"courtney","name":"","img":"","x":25,"y":88},{"id":"node-charlie","cid":"charlie","name":"","img":"","x":40,"y":78},{"id":"node-violet","cid":"violet","name":"","img":"","x":56,"y":85},{"id":"node-katsu","cid":"katsu","name":"","img":"","x":72,"y":79},{"id":"node-merdi","cid":"merdi","name":"","img":"","x":87,"y":87},{"id":"node-reagan","cid":"reagan","name":"","img":"","x":53,"y":44}],"links":[{"id":"link-hbpet0s-reagan","a":"wz54ess","b":"node-reagan","title":"Бывшие товарищи","syn":"Когда Брендон принял предложение корпорации, их пути разошлись. До этого Рейган был его старшим товарищем.","text":""},{"id":"link-derek-linda","a":"node-derek","b":"node-linda","title":"Экранная пара","syn":"Для публики Дерек и Линда играют влюблённую пару.","text":""},{"id":"link-isaac-hbpet0s","a":"node-isaac","b":"wz54ess","title":"Кумир","syn":"Айзек — преданный поклонник Отцеликого.","text":""}]},"faq":[{"q":"Как вступить в игру?","a":"Ответ на вопрос."},{"q":"Нужен ли опыт?","a":"Ответ на вопрос."}],"stats":{"names":["Сила","Ловкость","Харизма","Бесстрашие","Интеллект"],"min":1,"max":5,"points":15},"roulette":{"intro":"Нажмите кнопку, чтобы получить случайную способность из списка. Описание появится справа.","items":[{"id":"r1","name":"Невидимость","desc":"Описание способности: как она работает и какова цена."},{"id":"r2","name":"Телекинез","desc":"Описание способности: как она работает и какова цена."},{"id":"r3","name":"Сверхсила","desc":"Описание способности: как она работает и какова цена."},{"id":"r4","name":"Регенерация","desc":"Описание способности: как она работает и какова цена."},{"id":"r5","name":"Управление огнём","desc":"Описание способности: как она работает и какова цена."},{"id":"r6","name":"Телепортация","desc":"Описание способности: как она работает и какова цена."}]}}/*DEFAULTS-END*/;
 const FONT_LIST = ["Onest", "Unbounded", "Playfair Display", "Oswald", "Manrope"];
 const TBL_LEGEND = [{c: "#33b05a", t: "Свободен"}, {c: "#ffb627", t: "Забронирован"}, {c: "#e2275a", t: "Занят"}];
 const TEAM_COLORS = ["#e2275a", "#1aa6c9", "#8d5cf0", "#33b05a", "#f07a1a", "#ffb627", "#ff5fa2", "#4f7cff"];
@@ -1691,7 +1735,7 @@ function normalize(d){
   if (Array.isArray(d.groups)) o.groups = d.groups.filter(g => g && typeof g === "object").map((g, i) => ({id: str(g.id) || ("g" + i + Math.random().toString(36).slice(2, 6)), name: str(g.name), note: str(g.note), color: safeColor(g.color || TEAM_COLORS[i % TEAM_COLORS.length])}));
   if (Array.isArray(d.teams)) o.teams = d.teams.filter(t => t && typeof t === "object").map((t, i) => ({
     id: str(t.id), group: str(t.group), direct: !!t.direct, name: str(t.name), tag: str(t.tag), img: str(t.img), color: safeColor(t.color || TEAM_COLORS[i % TEAM_COLORS.length]), about: str(t.about),
-    chars: Array.isArray(t.chars) ? t.chars.filter(c => c && typeof c === "object").map(c => ({id: str(c.id), name: str(c.name), alias: str(c.alias), age: str(c.age), power: str(c.power), desc: str(c.desc), player: str(c.player), story: str(c.story), story2: str(c.story2), img: str(c.img), img2: str(c.img2), pic1: str(c.pic1), pic2: str(c.pic2), pic3: str(c.pic3), kind: c.kind === "human" ? "human" : "", stats: Array.isArray(c.stats) ? c.stats.slice(0, 8).map(v => v | 0) : []})) : []
+    chars: Array.isArray(t.chars) ? t.chars.filter(c => c && typeof c === "object").map(c => ({id: str(c.id), name: str(c.name), alias: str(c.alias), age: str(c.age), power: str(c.power), desc: str(c.desc), player: str(c.player), story: str(c.story), story2: str(c.story2), img: str(c.img), img2: str(c.img2), pic1: str(c.pic1), pic2: str(c.pic2), pic3: str(c.pic3), canon: c.canon !== false, kind: c.kind === "human" ? "human" : "", stats: Array.isArray(c.stats) ? c.stats.slice(0, 8).map(v => v | 0) : []})) : []
   }));
   if (Array.isArray(d.teams)) o.teams.forEach(t => { if (t.group && !o.groups.some(g => g.id === t.group)) t.group = ""; if (t.direct && !t.group) t.direct = false; });
   if (Array.isArray(d.players)) o.players = d.players.filter(Boolean).map(p => ({nick: str(p.nick), chars: str(p.chars), since: str(p.since)}));
@@ -2344,10 +2388,10 @@ function pageHead(p, leadOverride){
 }
 
 /* ---------- Персонажи ---------- */
-let teamIdx = -1;   // -1: все папки закрыты
+let teamIdx = -1;   // -1: команда не выбрана
 let charOpen = null;
 let linkOpen = null;   // id связи, открытой на странице героя
-let groupOpen = "";   // "" — обзор групп, "_none" — команды без группы, иначе id группы
+let groupOpen = "";   // "" — первая группа, "_none" — команды без группы, иначе id группы
 /* герои прямо в группе: скрытая «команда» группы (direct), в списке команд её не видно */
 function directTeam(gid, create){
   let t = C.teams.find(x => x.direct && x.group === gid);
@@ -2357,35 +2401,144 @@ function directTeam(gid, create){
 }
 function syncDirect(){ C.teams.forEach(t => { if (t.direct){ const g = C.groups.find(x => x.id === t.group); if (g){ t.name = g.name; t.color = g.color; } } }); }
 function openChar(ti, ci){
-  charOpen = [ti, ci]; teamIdx = ti; linkOpen = null;
+  charOpen = [ti, ci]; teamIdx = ti; groupOpen = C.teams[ti].group || "_none"; linkOpen = null;
   render();
-  const top = $("#view").getBoundingClientRect().top + window.scrollY - ($(".rail").offsetHeight || 0) - 12;
-  window.scrollTo({top: Math.max(0, top), behavior: "auto"});
+  scrollToPage();
 }
 function closeChar(){
   charOpen = null; linkOpen = null;
-  render();
+  render(); scrollToPage();
 }
+/* Каноничность персонажа не зависит от того, занят ли он игроком. */
+let rosterMode="all";
+const rosterOptions=[["all","Все"],["canon","Каноны"],["player","Неканоны"]];
+function rosterMatches(c){
+  return rosterMode==="all" || (rosterMode==="canon" ? c.canon : !c.canon);
+}
+// При прокрутке оставляем фильтр сразу под меню сайта.
+if(window.ResizeObserver){
+  const rail=document.querySelector(".rail");
+  if(rail)new ResizeObserver(()=>{
+    document.documentElement.style.setProperty("--registry-rail",rail.offsetHeight+"px");
+  }).observe(rail);
+}
+function createRosterCharacter(t,gid,direct){
+  const group=C.groups.find(g=>g.id===gid);
+  const title=direct?group?.name:t?.name;
+  const name=h("input",{name:"name",required:true,maxlength:100,placeholder:"Имя и фамилия",autocomplete:"off"});
+  const kind=h("select",{name:"kind",required:true},
+    h("option",{value:"",disabled:true,selected:true},"Выберите тип"),
+    h("option",{value:"canon"},"Канон"),h("option",{value:"player"},"Неканон"));
+  const modal=h("dialog",{class:"reg-create","aria-labelledby":"reg-create-title"});
+  const form=h("form",{},
+    h("p",{},title||"Персонажи"),
+    h("h3",{id:"reg-create-title"},"Новый персонаж"),
+    h("label",{},"Имя персонажа",name),
+    h("label",{},"Тип персонажа",kind),
+    h("div",{},
+      h("button",{type:"button",onclick:()=>modal.close()},"Отмена"),
+      h("button",{type:"submit"},"Добавить")));
+  name.oninput=()=>name.setCustomValidity("");
+  form.onsubmit=e=>{
+    e.preventDefault();
+    if(!name.value.trim()){name.setCustomValidity("Укажите имя персонажа");name.reportValidity();return;}
+    if(!editing || !kind.value)return;
+    const team=t||directTeam(gid,true);
+    const c={id:uid(),canon:kind.value==="canon",name:name.value.trim(),alias:"",age:"",power:"",desc:"",player:"",story:"",story2:"",img:"",img2:"",pic1:"",pic2:"",pic3:"",kind:gid==="civ"?"human":"",stats:[]};
+    modal.close();
+    change(()=>{
+      if(!rosterMatches(c))rosterMode="all";
+      team.chars.push(c);
+    });
+    const card=Array.from(document.querySelectorAll(".registry .card")).find(el=>el.dataset.character===c.id);
+    if(card)card.scrollIntoView({block:"start"});
+  };
+  modal.addEventListener("close",()=>modal.remove(),{once:true});
+  modal.append(form);document.body.append(modal);modal.showModal();name.focus();
+}
+function rosterFilter(){
+  const page=C.pages.characters;
+  const keys={all:"filterAll",canon:"filterCanon",player:"filterPlayer"};
+  return h("aside",{class:"reg-filter",role:"group","aria-label":"Тип персонажей"},
+    rosterOptions.map(([value,label])=> editing && rosterMode===value ?
+      ed("span",{"data-mode":value},()=>page[keys[value]]||label,v=>page[keys[value]]=v||label,{ph:label,max:24}) : h("button",{
+      type:"button","data-mode":value,"aria-pressed":String(rosterMode===value),
+      onclick:()=>{
+        if(rosterMode===value)return;
+        rosterMode=value;
+        render();
+        const active=document.querySelector('.reg-filter [aria-pressed="true"],.reg-filter [data-ed]');
+        if(active&&!editing)active.focus({preventScroll:true});
+        const list=document.querySelector(".reg-grid,.registry .grid,.reg-empty");
+        if(active && list){
+          const delta=list.getBoundingClientRect().top-active.parentNode.getBoundingClientRect().bottom;
+          if(delta<0)window.scrollBy(0,delta-16);
+        }
+      }
+    },page[keys[value]]||label)));
+}
+function rosterKind(c){
+  const field=h("select",{class:"reg-kind","aria-label":"Тип персонажа · "+(c.name||c.alias||"Без имени")},
+    h("option",{value:"canon"},"Канон"),h("option",{value:"player"},"Неканон"));
+  field.value=c.canon?"canon":"player";
+  field.onchange=()=>change(()=>{
+    c.canon=field.value==="canon";
+    if(!rosterMatches(c))rosterMode="all";
+  });
+  return field;
+}
+function rosterNeighbor(t,ti,ci,step){
+  for(let i=ci+step;i>=0&&i<t.chars.length;i+=step){
+    const c=t.chars[i];
+    if(!rosterMatches(c))continue;
+    const name=c.name||c.alias||(step<0?"Назад":"Дальше");
+    return h("button",{class:"art-back",type:"button",onclick:()=>openChar(ti,i)},step<0?"← "+name:name+" →");
+  }
+  return h("span");
+}
+function moveVisibleCharacter(chars,i,step){
+  let j=i+step;
+  while(chars[j]&&!rosterMatches(chars[j]))j+=step;
+  if(chars[j])[chars[i],chars[j]]=[chars[j],chars[i]];
+}
+
+
+function registryCard(c,i,t,ti){
+  const portrait=h("div",{class:"reg-portrait"});
+  const photos=[srcOf(c.img),srcOf(c.img2)].filter(Boolean);
+  photos.forEach(src=>portrait.append(h("img",{src,alt:"",loading:"lazy",onerror:e=>e.target.remove()})));
+  const years=/^\d+$/.test(c.age)?c.age+" "+plural(Number(c.age),["год","года","лет"]):c.age;
+  const name=c.alias||c.name||"Без имени";
+  const meta=[c.alias?c.name:"",years].filter(Boolean).join(" · ");
+  return h("article",{class:"reg-card"},portrait,
+    h("div",{class:"reg-text"},
+      h("h3",{},h("button",{type:"button",class:"reg-open",onclick:()=>openChar(ti,i)},name,icon("arrow"))),
+      meta?h("div",{class:"reg-meta"},meta):null,
+      c.power?h("div",{class:"reg-power"},c.power):null));
+}
+
 function heroCard(c, i, t, ti){
+  if(!editing) return registryCard(c,i,t,ti);
   const s1 = srcOf(c.img) || srcOf(c.img2), s2 = srcOf(c.img) ? srcOf(c.img2) : "";
   const pic = h("button", {class: "photo" + (s2 ? " has2" : ""), type: "button", "aria-label": "Открыть: " + (c.name || "герой"), onclick: e => { e.stopPropagation(); openChar(ti, i); }});
   if (s1){
     pic.append(h("img", {class: "p1", src: s1, alt: "", loading: "lazy", onerror: e => e.target.remove()}));
     if (s2) pic.append(h("img", {class: "p2", src: s2, alt: "", loading: "lazy", onerror: e => e.target.remove()}));
-  } else pic.textContent = initials(c.name);
-  return h("article", {class: "card cut" + (editing ? "" : " clickable"), style: teamStyle(t), onclick: () => { if (!editing) openChar(ti, i); }}, pic,
+  }
+  return h("article", {"data-character":c.id,class: "card cut" + (editing ? "" : " clickable"), style: teamStyle(t), onclick: () => { if (!editing) openChar(ti, i); }}, pic,
     h("div", {class: "card-body"},
       h("div", {class: "card-top"}, h("span", {}, "RY-" + pad(ti + 1) + "-" + pad(i + 1, 3)), h("span", {}, tagOf(t))),
+      rosterKind(c),
       ed("h3", {}, () => c.name, v => c.name = v, {ph: "Имя (гражданское)", after: () => render()}),
       (c.alias || editing) ? h("div", {class: "c-alias"}, ed("span", {}, () => c.alias, v => c.alias = v, {ph: "Прозвище (супергерой)", max: 40})) : null,
       (c.age || editing) ? h("div", {class: "c-age"}, "Возраст: ", ed("span", {}, () => c.age, v => c.age = v, {ph: "возраст", max: 20})) : null,
       (c.power || editing) ? h("span", {class: "power"}, icon("bolt"), ed("span", {}, () => c.power, v => c.power = v, {ph: "Способность"})) : null,
       h("button", {class: "card-go", type: "button", onclick: e => { e.stopPropagation(); openChar(ti, i); }}, editing ? "Открыть и написать историю" : "История героя", icon("arrow")),
       editing ? h("div", {class: "rowtools"},
-        imgButtons(c, "img", "Фото в маске 600×600", 600),
-        imgButtons(c, "img2", "Фото без маски 600×600", 600),
-        toolBtn("up", "", () => change(() => move(t.chars, i, -1)), "Переместить раньше"),
-        toolBtn("down", "", () => change(() => move(t.chars, i, 1)), "Переместить дальше"),
+        imgButtons(c, "img", "В маске · 600×800", 800),
+        imgButtons(c, "img2", "Без маски · 600×800", 800),
+        toolBtn("up", "", () => change(() => moveVisibleCharacter(t.chars, i, -1)), "Переместить раньше"),
+        toolBtn("down", "", () => change(() => moveVisibleCharacter(t.chars, i, 1)), "Переместить дальше"),
         dangerBtn("Удалить", () => change(() => t.chars.splice(i, 1)))) : null));
 }
 /* ---------- паутина способностей на странице героя (меняет только владелец) ---------- */
@@ -2451,21 +2604,22 @@ function viewCharPage(ti, ci){
   const t = C.teams[ti], c = t.chars[ci];
   if (linkOpen){ const v = viewLinkPage(ti, ci); if (v) return v; linkOpen = null; }
   const m = (k, node) => node ? h("div", {}, h("dt", {}, k), h("dd", {}, node)) : null;
-  const fsrc = srcOf(c.img2);
+  const fsrc = srcOf(c.img2) || (!editing && srcOf(c.img));
   const face = (fsrc || editing) ? h("figure", {class: "fig sq cface"},
-    fsrc ? h("img", {src: fsrc, alt: "Без маски: " + (c.name || ""), loading: "lazy", onerror: e => e.target.remove()}) : h("div", {class: "fig-ph"}, "без маски · 600×600"),
-    editing ? h("div", {class: "fig-tools"}, (imgButtons(c, "img2", fsrc ? "Сменить" : "Загрузить · без маски", 600, true) || []).filter(Boolean)) : null) : null;
+    fsrc ? h("img", {src: fsrc, alt: c.name || "", loading: "lazy", onerror: e => e.target.remove()}) : h("div", {class: "fig-ph"}, "без маски · 600×800"),
+    editing ? h("div", {class: "fig-tools"}, (imgButtons(c, "img2", fsrc ? "Сменить" : "Загрузить · без маски", 800, true) || []).filter(Boolean)) : null) : h("div",{class:"reg-portrait reg-emblem","aria-hidden":"true"});
   const row = (c.pic2 || c.pic3 || editing) ? h("div", {class: "pair"}, figSlot(c, "pic2", "sq", "квадрат 1100×1100"), figSlot(c, "pic3", "tall", "вертикальное 880×1100")) : null;
   return h("article", {class: "art cpage", style: teamStyle(t)},
     h("button", {class: "art-back", type: "button", onclick: closeChar}, icon("arrow"), (C.pages.characters.title || "Персонажи") + " · " + (t.name || (t.direct ? "группа" : "команда"))),
-    h("div", {class: "chead" + (face ? " has-face" : "")},
+    h("div", {class: "chead has-face"},
       h("div", {},
         h("p", {class: "kicker"}, "RY-" + pad(ti + 1) + "-" + pad(ci + 1, 3) + " · " + tagOf(t)),
         ed("h2", {}, () => c.name, v => c.name = v, {ph: "Имя (гражданское)"}),
         (c.alias || editing) ? h("p", {class: "c-alias c-alias-big"}, ed("span", {}, () => c.alias, v => c.alias = v, {ph: "Прозвище (супергерой)", max: 40})) : null,
         h("dl", {class: "cmeta"},
+          editing ? m("Тип персонажа",rosterKind(c)) : null,
           (c.age || editing) ? m("Возраст", ed("span", {}, () => c.age, v => c.age = v, {ph: "возраст", max: 20})) : null,
-          (c.power || editing) ? m("Способность", ed("span", {}, () => c.power, v => c.power = v, {ph: "способность"})) : null,
+          (c.power || editing) ? m(c.kind==="human"?"Занятие":"Способность", ed("span", {}, () => c.power, v => c.power = v, {ph: "способность"})) : null,
           (c.player || editing) ? m("Игрок", ed("span", {}, () => c.player, v => c.player = v, {ph: "ник"})) : null,
           m(t.direct ? "Группа" : "Команда", t.name || "—")),
         (c.desc || editing) ? ed("p", {class: "lead"}, () => c.desc, v => c.desc = v, {multi: true, ph: "Короткое описание героя"}) : null),
@@ -2478,8 +2632,7 @@ function viewCharPage(ti, ci){
     (c.story2 || editing) ? ed("div", {class: "art-text"}, () => c.story2, v => c.story2 = v, {multi: true, ph: "Продолжение истории"}) : null,
     charLinksBlock(c),
     h("div", {class: "art-nav"},
-      ci > 0 ? h("button", {class: "art-back", type: "button", onclick: () => openChar(ti, ci - 1)}, "← " + (t.chars[ci - 1].name || "Назад")) : h("span"),
-      ci < t.chars.length - 1 ? h("button", {class: "art-back", type: "button", onclick: () => openChar(ti, ci + 1)}, (t.chars[ci + 1].name || "Дальше") + " →") : h("span")));
+      rosterNeighbor(t,ti,ci,-1),rosterNeighbor(t,ti,ci,1)));
 }
 /* ---------- Связи героя на его странице (берутся из карты связей) ---------- */
 const plainOf = html => { const d = document.createElement("div"); d.innerHTML = html || ""; return (d.textContent || "").replace(/\s+/g, " ").trim(); };
@@ -2494,7 +2647,7 @@ function charLinks(c){
   });
   return {me, list};
 }
-const scrollToPage = () => { const top = $("#view").getBoundingClientRect().top + window.scrollY - ($(".rail").offsetHeight || 0) - 12; window.scrollTo({top: Math.max(0, top), behavior: "auto"}); };
+const scrollToPage = () => { const offset=cur==="characters"&&matchMedia("(max-width:720px)").matches?$("#menuBtn").getBoundingClientRect().bottom+12:$(".rail").offsetHeight; const top = $("#view").getBoundingClientRect().top + window.scrollY - offset - 12; window.scrollTo({top: Math.max(0, top), behavior: "auto"}); };
 function openOtherHero(i){ if (i.f) openChar(i.f.ti, i.f.ci); }
 function charLinksBlock(c){
   const {me, list} = charLinks(c);
@@ -2552,73 +2705,87 @@ function viewLinkPage(ti, ci){
       k > 0 ? h("button", {class: "art-back", type: "button", onclick: () => { linkOpen = list[k - 1].l.id; render(); scrollToPage(); }}, "← " + list[k - 1].other.name) : h("span"),
       k < list.length - 1 ? h("button", {class: "art-back", type: "button", onclick: () => { linkOpen = list[k + 1].l.id; render(); scrollToPage(); }}, list[k + 1].other.name + " →") : h("span")));
 }
-function groupTile(g, gi){
-  const T = C.teams, real = gi >= 0;
-  const all = T.filter(t => (t.group || "_none") === g.id), mine = all.filter(t => !t.direct);
-  const heroes = all.reduce((a, t) => a + t.chars.length, 0);
-  const open = () => { groupOpen = g.id; teamIdx = -1; render(); toView(); };
-  const tile = h("article", {class: "gf", style: teamStyle(g), tabindex: editing ? null : "0", role: editing ? null : "button", "aria-label": editing ? null : "Открыть группу: " + g.name,
-    onclick: () => { if (!editing) open(); },
-    onkeydown: e => { if (!editing && (e.key === "Enter" || e.key === " ") && e.target === tile){ e.preventDefault(); open(); } }},
-    h("i", {class: "gf-back"}), h("i", {class: "gf-paper"}),
-    h("div", {class: "gf-front"},
-      h("span", {class: "gf-n"}, real ? pad(gi + 1) : "—"),
-      (real && editing) ? ed("h3", {}, () => g.name, v => g.name = v, {ph: "Название группы", max: 30}) : h("h3", {}, g.name || "Без названия"),
-      (real && editing) ? ed("p", {class: "gf-note"}, () => g.note, v => g.note = v, {ph: "Подпись", max: 60}) : (g.note ? h("p", {class: "gf-note"}, g.note) : null),
-      h("p", {class: "gf-meta"}, mine.length + " " + plural(mine.length, ["команда", "команды", "команд"]) + " · " + heroes + " " + plural(heroes, ["герой", "героя", "героев"]))));
-  let tools = null;
-  if (editing && real){
-    const color = h("input", {type: "color", "aria-label": "Цвет группы"}); color.value = safeColor(g.color);
-    color.addEventListener("change", () => change(() => { g.color = color.value; }));
-    tools = h("div", {class: "edrow"},
-      h("label", {class: "colorpick"}, color, "Цвет"),
-      h("button", {class: "imgbtn soft", type: "button", onclick: open}, "Открыть"),
-      toolBtn("up", "", () => change(() => move(C.groups, gi, -1)), "Переместить раньше"),
-      toolBtn("down", "", () => change(() => move(C.groups, gi, 1)), "Переместить дальше"),
-      dangerBtn("Удалить", () => change(() => { C.teams.forEach(t => { if (t.group === g.id){ t.group = ""; if (t.direct){ t.direct = false; t.name = g.name; } } }); C.groups.splice(gi, 1); })));
-  }
-  return h("div", {class: "gfw"}, tile, tools);
-}
-function viewGroups(head){
-  const G = C.groups, T = C.teams;
-  const tiles = G.map((g, gi) => groupTile(g, gi));
-  if (T.some(t => !t.group)) tiles.push(groupTile({id: "_none", name: "Без группы", note: editing ? "Назначьте этим командам группу" : "", color: "#8a8a8a"}, -1));
-  return h("div", {}, head,
-    tiles.length ? h("div", {class: "gfolders"}, tiles) : h("div", {class: "empty"}, "Группы пока не добавлены."),
-    editing ? h("button", {class: "addline", type: "button", onclick: () => change(() => G.push({id: uid(), name: "Новая группа", note: "", color: TEAM_COLORS[G.length % TEAM_COLORS.length]}))}, icon("plus"), "Добавить группу") : null);
-}
 function viewCharacters(){
   const T = C.teams;
   if (charOpen && T[charOpen[0]] && T[charOpen[0]].chars[charOpen[1]]) return viewCharPage(charOpen[0], charOpen[1]);
   charOpen = null;
-  const head = h("div", {}, pageHead(C.pages.characters), charTabs());
-  if (charSub === "web") return h("div", {}, head, viewWeb());
-  return viewCharList(head);
+  const head = h("div", {class:"reg-head"}, h("div",{},pageHead(C.pages.characters)), charTabs());
+  return h("div",{class:"registry"},head,charSub==="web"?viewWeb():viewCharList());
 }
-function viewCharList(head){
-  const T = C.teams;
-  const okGroup = groupOpen === "_none" ? T.some(t => !t.group) : C.groups.some(g => g.id === groupOpen);
-  if (!groupOpen || !okGroup){ groupOpen = ""; teamIdx = -1; return viewGroups(head); }
-  const gObj = C.groups.find(g => g.id === groupOpen), gName = gObj ? gObj.name : "Без группы";
+function registryNav(cls,label,options,selected,pick){
+  const nav=h("div",{class:cls,role:"group","aria-label":label});
+  const buttons=options.map(({name,count,short},i)=>{
+    const choose=()=>{
+      if(selected===i)return;
+      pick(i);
+      render();
+      const btn=document.querySelectorAll("."+cls+" button")[i];
+      if(btn)btn.focus({preventScroll:true});
+    };
+    return h("button",{type:"button","aria-pressed":String(i===selected),"aria-label":name,onclick:choose,
+      onkeydown:e=>{
+        const dir={ArrowLeft:-1,ArrowRight:1,Home:-i,End:options.length-i-1}[e.key];
+        if(dir==null)return;
+        e.preventDefault();buttons[(i+dir+buttons.length)%buttons.length].click();
+      }},
+      short?[h("span",{class:"reg-full"},name),h("span",{class:"reg-short"},short)]:name,
+      count!=null?h("sup",{},pad(count)):null);
+  });
+  nav.append(...buttons);
+  return nav;
+}
+function viewCharList(){
   syncDirect();
-  const list = T.map((t, i) => i).filter(i => (T[i].group || "_none") === groupOpen && !T[i].direct);
-  if (!list.includes(teamIdx)) teamIdx = -1;
-  const back = h("button", {class: "art-back", type: "button", onclick: () => { groupOpen = ""; teamIdx = -1; render(); toView(); }}, icon("arrow"), "Все группы");
-  const gHead = h("div", {class: "ghead"}, back, h("p", {class: "kicker"}, "Группа"), (gObj && editing) ? ed("h3", {class: "gtitle"}, () => gObj.name, v => gObj.name = v, {ph: "Название группы", max: 30}) : h("h3", {class: "gtitle"}, gName),
-    (gObj && editing) ? ed("p", {class: "gnote"}, () => gObj.note, v => gObj.note = v, {ph: "Подпись группы", max: 60}) : (gObj && gObj.note ? h("p", {class: "gnote"}, gObj.note) : null));
-  const addTeam = () => change(() => { T.push({id: uid(), group: groupOpen === "_none" ? "" : groupOpen, name: "Новая команда", tag: "", img: "", color: TEAM_COLORS[T.length % TEAM_COLORS.length], about: "Описание команды.", chars: []}); teamIdx = T.length - 1; });
-  /* герои, которые лежат прямо в группе, без папки-команды */
-  let direct = null;
-  if (gObj){
-    const dt = directTeam(gObj.id, false), dti = dt ? T.indexOf(dt) : -1;
-    const cards = dt ? dt.chars.map((c, i) => heroCard(c, i, dt, dti)) : [];
-    if (editing) cards.push(h("button", {class: "addcard", type: "button", onclick: () => change(() => { const x = directTeam(gObj.id, true); x.chars.push({id: uid(), name: "Новый герой", age: "", power: "Способность", desc: "Короткое описание героя.", player: "", story: "", story2: "", img: "", img2: "", pic1: "", pic2: "", pic3: "", stats: []}); })}, icon("plus"), "Добавить героя в группу"));
-    if (cards.length) direct = h("div", {class: "grid", style: teamStyle(gObj) + ";margin-bottom:28px"}, cards);
+  const T=C.teams, G=C.groups;
+  const groups=G.slice();
+  if(T.some(t=>!t.group)) groups.push({id:"_none",name:"Без группы"});
+  const addGroup=editing?h("button",{class:"addline",type:"button",onclick:()=>change(()=>{
+    groupOpen=uid();teamIdx=-1;
+    G.push({id:groupOpen,name:"Новая группа",note:"",color:TEAM_COLORS[G.length%TEAM_COLORS.length]});
+  })},icon("plus"),"Добавить группу"):null;
+  if(!groups.length)return addGroup||h("div",{class:"reg-empty"},"Персонажей пока нет.");
+  const group=groups.find(g=>g.id===groupOpen)||groups[0];
+  const gid=group.id,gi=G.indexOf(group),gObj=G[gi],g=group;
+  const belongs=(t,id)=>(t.group||"_none")===id;
+  const bar=registryNav("reg-groups","Группы персонажей",groups.map(x=>({
+    name:x.name||"Без названия",count:T.reduce((n,t)=>n+(belongs(t,x.id)?t.chars.filter(rosterMatches).length:0),0)
+  })),groups.indexOf(group),i=>{groupOpen=groups[i].id;teamIdx=-1;});
+  let tools=null;
+  if(editing && gObj){
+        const color = h("input", {type: "color", "aria-label": "Цвет группы"}); color.value = safeColor(g.color);
+    color.addEventListener("change", () => change(() => { g.color = color.value; }));
+    tools = h("div", {class: "edrow"},
+      h("label", {class: "colorpick"}, color, "Цвет"),
+      toolBtn("up", "", () => change(() => move(C.groups, gi, -1)), "Переместить раньше"),
+      toolBtn("down", "", () => change(() => move(C.groups, gi, 1)), "Переместить дальше"),
+      dangerBtn("Удалить", () => change(() => { C.teams.forEach(t => { if (t.group === g.id){ t.group = ""; if (t.direct){ t.direct = false; t.name = g.name; } } }); C.groups.splice(gi, 1); })));
   }
-  if (!list.length) return h("div", {}, head, gHead, direct, editing ? h("button", {class: "addline", type: "button", onclick: addTeam}, icon("plus"), "Добавить команду") : (direct ? null : h("div", {class: "empty"}, "В этой группе пока нет команд.")));
-  const buildBody = ti => {
-    const t = T[ti], n = t.chars.length, tsrc = srcOf(t.img);
-    let tools = null;
+  const groupInfo=h("div",{class:"reg-info"},
+    editing&&gObj?ed("h3",{},()=>g.name,v=>g.name=v,{ph:"Название группы",max:30,after:render}):null,
+    (g.note||editing&&gObj)?ed("p",{},()=>g.note,v=>g.note=v,{ph:"Подпись группы",max:60}):null,tools);
+  const list=T.map((t,i)=>i).filter(i=>belongs(T[i],gid)&&!T[i].direct);
+  if(!list.includes(teamIdx))teamIdx=list[0]??-1;
+  const teams=list.length?registryNav("reg-teams","Команды",list.map(i=>{
+    const name=T[i].name||"Без названия";
+    return {name,short:/^Команда [SАВСA-F]$/i.test(name)?name.slice(-1):""};
+  }),list.indexOf(teamIdx),i=>{groupOpen=gid;teamIdx=list[i]}):null;
+  const addTeam=()=>change(()=>{
+    groupOpen=gid;
+    T.push({id:uid(),group:gid==="_none"?"":gid,name:"Новая команда",tag:"",img:"",color:TEAM_COLORS[T.length%TEAM_COLORS.length],about:"",chars:[]});
+    teamIdx=T.length-1;
+  });
+  function cardsFor(t,ti,direct){
+    const cards=t?t.chars.flatMap((c,i)=>rosterMatches(c)?[heroCard(c,i,t,ti)]:[]):[];
+    if(editing)cards.push(h("button",{class:"addcard",type:"button",onclick:()=>createRosterCharacter(t,gid,direct)},icon("plus"),direct?"Добавить персонажа в группу":"Добавить в команду"));
+    if(!cards.length && t && t.chars.length)return h("div",{class:"reg-empty",role:"status"},rosterMode==="canon"?"Здесь пока нет канонов.":"Здесь пока нет неканонов.");
+    if(!cards.length)return direct?null:h("div",{class:"reg-empty"},t.name+" · Состав пока не указан");
+    return h("div",{class:editing?"grid":"reg-grid",style:teamStyle(t||g)},cards);
+  }
+  const dt=gObj&&directTeam(gid,false);
+  const direct=gObj?cardsFor(dt,T.indexOf(dt),true):null;
+  const buildBody=ti=>{
+    const t=T[ti],tsrc=srcOf(t.img);
+        let tools = null;
     if (editing){
       const color = h("input", {type: "color", "aria-label": "Цвет команды"}); color.value = safeColor(t.color);
       color.addEventListener("change", () => change(() => { t.color = color.value; }));
@@ -2635,32 +2802,23 @@ function viewCharList(head){
         toolBtn("down", "", () => mv(1), "Переместить команду ниже"),
         dangerBtn("Удалить команду", () => change(() => { T.splice(ti, 1); teamIdx = -1; })));
     }
-    const squad = h("div", {class: "finfo"},
-      tsrc ? h("img", {class: "femb", src: tsrc, alt: "", onerror: function(){ this.remove(); }}) : null,
-      h("p", {class: "meta"}, "Папка " + pad(list.indexOf(ti) + 1) + " / " + pad(list.length) + " · " + n + " " + plural(n, ["герой", "героя", "героев"])),
-      (t.about || editing) ? ed("p", {class: "about"}, () => t.about, v => t.about = v, {multi: true, ph: "Описание команды"}) : null,
-      tools);
-    const cards = t.chars.map((c, i) => heroCard(c, i, t, ti));
-    if (editing) cards.push(h("button", {class: "addcard", type: "button", onclick: () => change(() => t.chars.push({id: uid(), name: "Новый герой", age: "", power: "Способность", desc: "Короткое описание героя.", player: "", story: "", story2: "", img: "", img2: "", pic1: "", pic2: "", pic3: "", stats: []}))}, icon("plus"), "Добавить героя"));
-    return h("div", {class: "fbody"}, squad, cards.length ? h("div", {class: "grid"}, cards) : h("div", {class: "empty"}, "В этой команде пока нет героев."));
+    return h("div",{style:teamStyle(t)},
+      h("div",{class:"reg-info"},
+        tsrc?h("img",{class:"femb",src:tsrc,alt:"",onerror:function(){this.remove()}}):null,
+        editing?ed("h3",{},()=>t.name,v=>t.name=v,{ph:"Название команды",after:render}):null,
+        t.about||editing?ed("p",{},()=>t.about,v=>t.about=v,{multi:true,ph:"Описание команды"}):null,tools),
+      cardsFor(t,ti,false));
   };
-  const folders = h("div", {class: "folders", role: "tablist", "aria-label": "Команды"},
-    list.map(i => {
-      const x = T[i], open = i === teamIdx;
-      const pick = () => { if (open){ if (!editing){ teamIdx = -1; render(); } } else { teamIdx = i; render(); } };
-      const nameEl = open ? ed("span", {class: "fname"}, () => x.name, v => x.name = v, {ph: "Название папки", after: () => render()}) : h("span", {class: "fname"}, x.name || "Без названия");
-      const hd = h("div", {class: "fhead", role: "tab", "aria-selected": String(open), tabindex: "0", onclick: pick,
-        onkeydown: e => { if ((e.key === "Enter" || e.key === " ") && e.target === hd){ e.preventDefault(); pick(); } }},
-        h("div", {class: "fslide"}, h("i", {class: "fband"}),
-          h("div", {class: "ftab"}, h("span", {class: "ftag"}, tagOf(x)), nameEl, h("span", {class: "fcount"}, pad(x.chars.length)))));
-      return h("section", {class: "folder" + (open ? " open" : ""), style: teamStyle(x)}, hd, open ? buildBody(i) : null);
-    }),
-    editing ? h("button", {class: "addline", type: "button", style: "margin-top:16px", onclick: addTeam}, icon("plus"), "Добавить папку (команду)") : null);
-  return h("div", {}, head, gHead, direct, folders);
+  return h("div",{},bar,groupInfo,teams,rosterFilter(),teamIdx>=0?buildBody(teamIdx):null,
+    direct&&teams?h("h3",{class:"reg-rest"},"Вне команд"):null,direct,
+    !teams&&!direct?h("div",{class:"reg-empty"},"В группе пока нет персонажей."):null,
+    editing?h("button",{class:"addline",type:"button",onclick:addTeam},icon("plus"),"Добавить команду"):null,addGroup);
 }
 
+
+
 /* ---------- Карта связей ---------- */
-let charSub = "list";   // "list" — папки героев, "web" — карта связей
+let charSub = "list";   // "list" — каталог, "web" — карта связей
 let webSel = null;      // {t: "node"|"link", id}
 let webMode = "";       // "link" — режим проведения связи (редактирование)
 let webFrom = "";
@@ -3053,7 +3211,7 @@ function viewPlayers(){
             const ti = where[norm(nm)];
             if (ti == null) return h("span", {class: "chip"}, h("i"), nm);
             return h("button", {class: "chip", type: "button", style: teamStyle(C.teams[ti]), title: "Открыть команду: " + C.teams[ti].name,
-              onclick: () => { charSub = "list"; teamIdx = ti; go("characters"); }}, h("i"), nm);
+              onclick: () => { go("team/" + idOf(C.teams[ti])); }}, h("i"), nm);
           })) : null);
     return h("article", {class: "player cut"},
       h("span", {class: "hex"}, initials(p.nick)), middle,
@@ -5410,7 +5568,7 @@ const resolve = id => {
   if ((m = /^grp\/([\w-]+)$/.exec(id))){ groupOpen = m[1]; teamIdx = -1; charOpen = null; return "characters"; }
   if ((m = /^team\/([\w-]+)$/.exec(id))){ const i = idxById(C.teams, m[1]); if (i >= 0){ teamIdx = i; groupOpen = C.teams[i].group || "_none"; } charOpen = null; return "characters"; }
   if ((m = /^char\/([\w-]+)$/.exec(id))){ let f = null; C.teams.forEach((t, ti) => t.chars.forEach((c, ci) => { if (!f && c.id === m[1]) f = [ti, ci]; })); charOpen = f; if (f){ teamIdx = f[0]; groupOpen = C.teams[f[0]].group || "_none"; } return "characters"; }
-  if (id === "characters"){ charOpen = null; groupOpen = ""; teamIdx = -1; }
+  if (id === "characters"){ charSub = "list"; charOpen = null; groupOpen = ""; teamIdx = -1; }
   if (id === "world") worldOpen = -1;
   if (id === "busy"){ techSub = "tables"; tblSec = "occ"; return "tech"; }
   if (id === "stats" || id === "tech"){ techSub = "stats"; return "tech"; }
@@ -5422,6 +5580,7 @@ const hashFor = id => {
   if (id === "nav") return navSub === "world" && C.world[worldOpen] ? "world/" + idOf(C.world[worldOpen]) : navSub;
   if (id === "characters" && charOpen && C.teams[charOpen[0]] && C.teams[charOpen[0]].chars[charOpen[1]]) return "char/" + idOf(C.teams[charOpen[0]].chars[charOpen[1]]);
   if (id === "characters" && charSub === "web") return "web";
+  if (id === "characters" && groupOpen && C.teams[teamIdx] && !C.teams[teamIdx].direct) return "team/" + idOf(C.teams[teamIdx]);
   if (id === "characters" && groupOpen) return "grp/" + groupOpen;
   if (id === "tech") return techSub === "tables" ? "tech/" + tblSec : "tech/" + techSub;
   return id;
@@ -5820,7 +5979,7 @@ function restoreHash(hs){
   const id = resolve(hs);
   cur = TABS.some(t => t[0] === id) ? id : "home";
   quiet = true; render(); quiet = false;
-  window.scrollTo(0, 0);
+  if(cur==="characters")scrollToPage(); else window.scrollTo(0, 0);
 }
 function goBack(){
   if (navStack.length <= 1) return;
@@ -5831,6 +5990,7 @@ function goBack(){
 function render(){
   if (typeof webPopClose === "function") webPopClose();
   document.body.classList.toggle("on-home", cur === "home");
+  document.body.classList.toggle("on-registry",cur==="characters");
   document.body.dataset.busy = cur === "tech" && techSub === "tables" ? "1" : "";
   if (!editing && typeof rteHide === "function") rteHide();
   renderTabs();
@@ -5844,7 +6004,7 @@ function setMenu(on){
 }
 function toView(){
   const docked = matchMedia("(max-width:720px)").matches;
-  const off = docked ? 12 : $(".rail").offsetHeight + 12;
+  const off = docked ? (cur==="characters"?$("#menuBtn").getBoundingClientRect().bottom+24:12) : $(".rail").offsetHeight + 12;
   const top = $("#view").getBoundingClientRect().top;
   if (top < off) window.scrollTo({top: window.scrollY + top - off, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
 }
@@ -5855,7 +6015,7 @@ function go(id, keep){
   cur = id;
   setMenu(false);
   render();
-  toView();
+  if(cur==="characters")scrollToPage(); else toView();
 }
 window.addEventListener("hashchange", () => {
   const hs = location.hash.slice(1) || "home";
@@ -5877,6 +6037,7 @@ $("#busyBtn").onclick = () => go("busy");
 $("#searchBtn").append(icon("search"), h("span", {}, "Поиск"));
 $("#searchBtn").onclick = openSearch;
 renderAll();
+if(cur==="characters") window.addEventListener("load",()=>{if(cur==="characters")scrollToPage()},{once:true});
 
 /* ---------- подключение хранилища и режима редактирования ---------- */
 (async function init(){
