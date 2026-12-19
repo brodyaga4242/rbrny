@@ -5046,13 +5046,17 @@ var beams=[];function beam(x,y,z,len,op,tilt,sp,ph){var g=new THREE.CylinderGeom
   m.position.set(x,y,z);m.rotation.order="YXZ";m.rotation.x=tilt;m.renderOrder=7;scene.add(m);beams.push({m:m,sp:sp,ph:ph});}
 // тюрьма за чертой города, у западной трассы
 var rwyL=[];
-(function(){var X0=-172,X1=-126,Z0=-40,Z1=-8,i;quad(plazaP,AP.x0,AP.z0,AP.x1,AP.z1,.04);quad(sqP,X0+2,Z0+2,X1-2,Z1-2,.05);
+const yard={left:-172,right:-126,back:-40,front:-8};
+const gate={x:-149,z:yard.front,y:0};
+const wings=[[-161,-31],[-137,-31],[-161,-17],[-137,-17]];
+const yardBlocks=wings.map(([x,z])=>[x,z,6.7,1.8]).concat([[-133,-12.6,4.05,1.75]]);
+(function(){var X0=yard.left,X1=yard.right,Z0=yard.back,Z1=yard.front,i;quad(plazaP,AP.x0,AP.z0,AP.x1,AP.z1,.04);quad(sqP,X0+2,Z0+2,X1-2,Z1-2,.05);
   fbox((X0+X1)/2,0,Z0,X1-X0,2.8,.5,G(.42));fbox((X0+X1)/2,0,Z1,X1-X0,2.8,.5,G(.42));fbox(X0,0,(Z0+Z1)/2,.5,2.8,Z1-Z0,G(.38));fbox(X1,0,(Z0+Z1)/2,.5,2.8,Z1-Z0,G(.38));
   fbox((X0+X1)/2,2.8,Z1,X1-X0,.12,.12,WH,0,true);fbox((X0+X1)/2,2.8,Z0,X1-X0,.12,.12,WH,0,true);
   var fl=[];[[X0+1.2,Z0+1.2,X1-1.2,Z1-1.2]].forEach(function(f){fl.push(f[0],1.2,f[1],f[2],1.2,f[1],f[2],1.2,f[1],f[2],1.2,f[3],f[2],1.2,f[3],f[0],1.2,f[3],f[0],1.2,f[3],f[0],1.2,f[1]);});line(fl,0xffffff,.35);
   [[X0,Z0],[X1,Z0],[X0,Z1],[X1,Z1],[(X0+X1)/2,Z0]].forEach(function(t,k){fcyl(t[0],0,t[1],.8,1,6,G(.45),8);fbox(t[0],6,t[1],2.2,1.3,2.2,G(.3));fbox(t[0],7.3,t[1],2.6,.2,2.6,G(.5));reds.push([t[0],7.9,t[1]]);brightA.push(t[0],6.6,t[1]);
     beam(t[0],6.6,t[1],15,.09,Math.PI-1.05,.35+k*.07,k*1.7);});
-  [[-161,-31],[-137,-31],[-161,-17],[-137,-17]].forEach(function(c){box("old",c[0],c[1],13,3.2,5);fbox(c[0],5,c[1],13.4,.25,3.6,G(.22));});
+  wings.forEach(function(c){box("old",c[0],c[1],13,3.2,5);fbox(c[0],5,c[1],13.4,.25,3.6,G(.22));});
   fcyl(-149,0,-24,4,4.2,7,G(.34),16);ring(-149,7,-24,4.05,.2,WH,16);dome(-149,7,-24,3,G(.4));brightA.push(-149,10,-24);
   box("corp",-133,-12.6,8,3.4,4);[0,1].forEach(function(k){fbox(-133,k?4:1.3,-10.85,8.1,.12,.1,REDC,0,true);});
   for(i=0;i<9;i++){crowdA.push(-160+RAND()*8,.35,-25+RAND()*2);}
@@ -5229,7 +5233,7 @@ function okP(x,z){return inside(x,z)&&!inBay(x,z);}
 for(ix=-20;ix<=20;ix+=ROAD)for(iz=-15;iz<15;iz++){var ax=ix*STEP,az=iz*STEP,bz2=(iz+1)*STEP;if(!PRUNED[pk(ix+","+iz,ix+","+(iz+1))]&&!noCar(ax,az,ax,bz2)&&okP(ax,az)&&okP(ax,bz2)&&!(canal(ax,az)&&canal(ax,bz2)))link(nd(ix+","+iz,ax,az),nd(ix+","+(iz+1),ax,bz2));}
 for(iz=-15;iz<=15;iz+=ROAD)for(ix=-22;ix<22;ix++){var hz0=iz*STEP,hx0=ix*STEP,hx1=(ix+1)*STEP;if(!PRUNED[pk(ix+","+iz,(ix+1)+","+iz)]&&!noCar(hx0,hz0,hx1,hz0)&&okP(hx0,hz0)&&okP(hx1,hz0)&&!water(hx0,hz0)&&!water(hx1,hz0)&&!(canal(hx0,hz0)&&canal(hx1,hz0)))link(nd(ix+","+iz,hx0,hz0),nd((ix+1)+","+iz,hx1,hz0));}
 HW.forEach(function(h,k){if(!h)return;var a=NODE[h[0]+","+h[1]];if(!a)return;var prev=a,n=8;for(var j=1;j<=n;j++){var p=nd("hw"+k+"_"+j,a.x+(h[2]-a.x)*j/n,a.z+(h[3]-a.z)*j/n);link(prev,p);prev=p;}});
-if(NODE["hw1_3"])link(NODE["hw1_3"],nd("ap",NODE["hw1_3"].x,-5.6));
+if(NODE["hw1_3"])link(NODE["hw1_3"],nd("ap",gate.x,gate.z));
 if(NODE["hw5_8"])link(NODE["hw5_8"],nd("dump",-62,NODE["hw5_8"].z));
 HR.forEach(function(r,ri){var prev=r.from&&NODE[r.from]?NODE[r.from]:null;r.p.forEach(function(p,j){var n=nd("hr"+ri+"_"+j,p.x,p.z,p.y);if(prev)link(prev,n);prev=n;r.n.push(n);});if(r.to&&NODE[r.to])link(prev,NODE[r.to]);});
 HR.forEach(function(r,ri){[r.from?null:r.n[0],r.to?null:r.n[r.n.length-1]].forEach(function(e){if(!e)return;var best=null,bd=2.5;HR.forEach(function(o,oi){if(oi===ri)return;o.n.forEach(function(n){var d=hyp(n.x-e.x,n.z-e.z);if(d<bd){bd=d;best=n;}});});if(best)link(e,best);});});
@@ -5384,6 +5388,50 @@ function route(s,t){var dist=new Map(),prev=new Map(),done=new Set(),open=[s];di
   while(open.length){var bi=0;for(var i=1;i<open.length;i++)if(dist.get(open[i])<dist.get(open[bi]))bi=i;var u=open.splice(bi,1)[0];if(done.has(u))continue;done.add(u);if(u===t)break;
     (t.e.includes(u)?u.e.concat(t):u.e).forEach(function(v){if(done.has(v))return;var nd2=dist.get(u)+Math.hypot(v.x-u.x,v.z-u.z,(v.y||0)-(u.y||0));if(!dist.has(v)||nd2<dist.get(v)){dist.set(v,nd2);prev.set(v,u);open.push(v);}});}
   if(!done.has(t))return null;var path=[t];while(path[0]!==s)path.unshift(prev.get(path[0]));return path;}
+// Внутри ограды идём по двору. Ворота нужны только для выхода в город.
+function inYard(p){
+  return p.x>=yard.left&&p.x<=yard.right&&p.z>=yard.back&&p.z<=yard.front;
+}
+function yardPath(a,b){
+  const nodes=[];
+  function add(x,z){const p={x,z,y:0,e:[]};nodes.push(p);return p;}
+  const start=add(a.x,a.z),end=add(b.x,b.z);
+  // Считаем, что из отмеченного корпуса можно выйти со стороны двора.
+  const blocks=yardBlocks.filter(([x,z,w,h])=>
+    ![a,b].some(p=>Math.abs(p.x-x)<=w&&Math.abs(p.z-z)<=h));
+  for(const [x,z,w,h] of blocks){
+    for(const i of [-1,1])for(const j of [-1,1])add(x+i*w,z+j*h);
+  }
+  const radius=p=>hyp(p.x+149,p.z+24);
+  const tower=radius(a)>4.2&&radius(b)>4.2;
+  if(tower)for(let i=0;i<16;i++){
+    const angle=i*Math.PI/8;
+    add(-149+4.3*Math.cos(angle),-24+4.3*Math.sin(angle));
+  }
+  function clear(p,q){
+    const dx=q.x-p.x,dz=q.z-p.z;
+    if(tower){
+      const t=Math.max(0,Math.min(1,(-dx*(p.x+149)-dz*(p.z+24))/(dx*dx+dz*dz||1)));
+      if(hyp(p.x+t*dx+149,p.z+t*dz+24)<4.2)return false;
+    }
+    // Пересечение открытой внутренней части корпуса с отрезком.
+    for(const [x,z,w,h] of blocks){
+      let lo=0,hi=1;
+      for(const [offset,d,half] of [[p.x-x,dx,w],[p.z-z,dz,h]]){
+        if(Math.abs(d)<1e-9){if(Math.abs(offset)>=half-1e-9)hi=0;continue;}
+        const u=(-half-offset)/d,v=(half-offset)/d;
+        lo=Math.max(lo,Math.min(u,v));hi=Math.min(hi,Math.max(u,v));
+      }
+      if(lo+1e-9<hi)return false;
+    }
+    return true;
+  }
+  if(clear(start,end))return [start,end];
+  for(let i=0;i<nodes.length;i++)for(let j=0;j<i;j++){
+    if(clear(nodes[i],nodes[j]))link(nodes[i],nodes[j]);
+  }
+  return route(start,end);
+}
 function setRuler(a,b,mode="car"){
   const ground=p=>({x:p.x,z:p.z,y:hh(p.x,p.z)});
   const pp=rulPG.attributes.position;
@@ -5394,14 +5442,27 @@ function setRuler(a,b,mode="car"){
   pp.setXYZ(1,end.x,end.y+.9,end.z);pp.needsUpdate=true;
   if(!b)return null;
   const direct=hyp(a.x-b.x,a.z-b.z);
-  let points=[start,end],access=0;
+  let points=[start,end],access=0,walk=0;
   if(mode!=="direct"&&direct>1e-8){
-    const s=snap(a,routes[mode]),t=snap(b,routes[mode]);
-    if(!s||!t)return null;
-    const path=s.edge===t.edge?[s,t]:route(s,t);
-    if(!path)return null;
-    points=[start,...path,end];
-    access=hyp(a.x-s.x,a.z-s.z)+hyp(b.x-t.x,b.z-t.z);
+    const insideA=inYard(a),insideB=inYard(b);
+    if(insideA&&insideB){
+      points=yardPath(a,b);
+      if(!points)return null;
+    }else{
+      const first=insideA?yardPath(a,gate):[start];
+      const last=insideB?yardPath(gate,b):[end];
+      if(!first||!last)return null;
+      const from=first[first.length-1],to=last[0];
+      const s=snap(from,routes[mode]),t=snap(to,routes[mode]);
+      if(!s||!t)return null;
+      const path=s.edge===t.edge?[s,t]:route(s,t);
+      if(!path)return null;
+      points=[...first,...path,...last];
+      access=hyp(from.x-s.x,from.z-s.z)+hyp(to.x-t.x,to.z-t.z);
+      walk=access;
+      for(const leg of [first,last])for(let i=1;i<leg.length;i++)
+        walk+=hyp(leg[i].x-leg[i-1].x,leg[i].z-leg[i-1].z);
+    }
   }
   const pos=rulG.attributes.position;
   let length=0;
@@ -5410,7 +5471,8 @@ function setRuler(a,b,mode="car"){
     if(i){const q=points[i-1];length+=Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z);}
   });
   pos.needsUpdate=true;rulG.setDrawRange(0,points.length);rulL.visible=true;
-  return {length:mode==="direct"?direct:length,access};
+  const yardOnly=mode!=="direct"&&inYard(a)&&inYard(b);
+  return {length:mode==="direct"?direct:length,access,walk:yardOnly?length:walk,yardOnly};
 }
 // пролёт героя: быстрый белый росчерк над городом
 var HN=18,hG=new THREE.BufferGeometry(),hCol=new Float32Array(HN*3);for(i=0;i<HN;i++){var hf=Math.pow(1-i/(HN-1),1.6);hCol[i*3]=hf;hCol[i*3+1]=hf;hCol[i*3+2]=hf;}
@@ -5644,11 +5706,12 @@ function viewMap(){
         e.stopPropagation(); rul.mode=key; drawRul();
       }},label)));
     const km = rr ? rr.length*KM() : 0;
-    const hours = rr ? (rul.mode==="foot" ? km/5 : (km-rr.access*KM())/40+rr.access*KM()/5) : 0;
+    const hours = rr ? (rul.mode==="foot" ? km/5 : (km-rr.walk*KM())/40+rr.walk*KM()/5) : 0;
     const time = rul.mode==="direct" || !rr ? null : h("span",{},km ? "≈ "+fmtT(hours) : "0 мин");
     rhud.replaceChildren(h("b",{},rul.a.n+" → "+rul.b.n),modes,
       h("strong",{},rr ? fmtK(km) : "Нет пути"),
       ...(time ? [time] : []),
+      ...(rr && rr.yardOnly ? [h("span",{},"Пешком по двору")] : []),
       ...(rr && rr.access*KM()>.05 ? [h("span",{},"Включая подходы по прямой · "+fmtK(rr.access*KM()))] : []),
       h("button",{type:"button",onclick:e=>{e.stopPropagation();rul.a=rul.b=null;drawRul();}},"Сбросить"));
   }
