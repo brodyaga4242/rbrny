@@ -5432,6 +5432,17 @@ function yardPath(a,b){
   }
   return route(start,end);
 }
+// Доля прямого отрезка внутри ограды, в том числе при пролёте над двором.
+function yardFraction(a,b){
+  let enter=0,exit=1;
+  for(const [p,d,min,max] of [[a.x,b.x-a.x,yard.left,yard.right],[a.z,b.z-a.z,yard.back,yard.front]]){
+    if(d===0){if(p<min||p>max)return 0;continue;}
+    const u=(min-p)/d,v=(max-p)/d;
+    enter=Math.max(enter,Math.min(u,v));
+    exit=Math.min(exit,Math.max(u,v));
+  }
+  return Math.max(0,exit-enter);
+}
 function setRuler(a,b,mode="car"){
   const ground=p=>({x:p.x,z:p.z,y:hh(p.x,p.z)});
   const pp=rulPG.attributes.position;
@@ -5472,7 +5483,9 @@ function setRuler(a,b,mode="car"){
   });
   pos.needsUpdate=true;rulG.setDrawRange(0,points.length);rulL.visible=true;
   const yardOnly=mode!=="direct"&&inYard(a)&&inYard(b);
-  return {length:mode==="direct"?direct:length,access,walk:yardOnly?length:walk,yardOnly};
+  // Для наземного маршрута walk включает только двор и подходы к сети.
+  const yardLength=mode==="direct"?direct*yardFraction(a,b):yardOnly?length:Math.max(0,walk-access);
+  return {length:mode==="direct"?direct:length,access,yardLength,yardOnly};
 }
 // пролёт героя: быстрый белый росчерк над городом
 var HN=18,hG=new THREE.BufferGeometry(),hCol=new Float32Array(HN*3);for(i=0;i<HN;i++){var hf=Math.pow(1-i/(HN-1),1.6);hCol[i*3]=hf;hCol[i*3+1]=hf;hCol[i*3+2]=hf;}
@@ -5643,6 +5656,14 @@ function cmPin(cls, label, kind, name, fn){
     h("span", {class: "o"}, h("span", {}, String(label))), h("span", {class: "l"}, name));
   return b;
 }
+// Внутри ограды 46 × 32 единицы модели соответствуют 460 × 320 метрам.
+function rulerMetrics(rr,mode,cityKm){
+  const outside=Math.max(0,rr.length-rr.yardLength)*cityKm;
+  const courtyard=rr.yardLength*.01;
+  const km=outside+courtyard;
+  const walkKm=courtyard+rr.access*cityKm;
+  return {km,hours:mode==="car"?Math.max(0,km-walkKm)/40+walkKm/5:km/5};
+}
 function viewMap(){
   const M = C.cityMap, D = M.districts, SC = M.incidents;
   const canvas = h("canvas", {}), pinsEl = h("div", {class: "cm-pins"}), needle = h("i", {});
@@ -5705,8 +5726,7 @@ function viewMap(){
       h("button", {type:"button","aria-pressed":String(key===rul.mode),onclick:e=>{
         e.stopPropagation(); rul.mode=key; drawRul();
       }},label)));
-    const km = rr ? rr.length*KM() : 0;
-    const hours = rr ? (rul.mode==="foot" ? km/5 : (km-rr.walk*KM())/40+rr.walk*KM()/5) : 0;
+    const {km,hours}=rr?rulerMetrics(rr,rul.mode,KM()):{km:0,hours:0};
     const time = rul.mode==="direct" || !rr ? null : h("span",{},km ? "≈ "+fmtT(hours) : "0 мин");
     rhud.replaceChildren(h("b",{},rul.a.n+" → "+rul.b.n),modes,
       h("strong",{},rr ? fmtK(km) : "Нет пути"),
